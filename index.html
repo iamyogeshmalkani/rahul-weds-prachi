@@ -401,6 +401,20 @@ new IntersectionObserver(([e])=>{
 card.addEventListener('click',e=>{if(!e.target.closest('a'))splash()});
 }
 
+// scroll parallax: p is how far a page is from rest (1 = one screen below, -1 = one above)
+if(!reduce){
+  let queued=false;
+  const depth=()=>{queued=false;pages.forEach(page=>{
+    const r=page.getBoundingClientRect();if(!r.height)return;
+    const p=Math.max(-1,Math.min(1,r.top/r.height)),a=Math.abs(p),h=r.height;
+    const art=page.querySelector('.card>.scene,.card>.bg'),text=page.querySelector('.content'),sticker=page.querySelector('.sticker');
+    art.style.translate=`0 ${-p*h*.05}px`;art.style.scale=1+a*.12;
+    text.style.translate=`0 ${p*h*.14}px`;
+    if(sticker)sticker.style.translate=`0 ${p*h*.3}px`;
+  })};
+  site.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(depth)}},{passive:true});
+}
+
 const count=document.getElementById('count'),muhurat=Date.parse('2027-01-31T18:00:00+05:30');
 function tick(){
   const left=muhurat-Date.now();
