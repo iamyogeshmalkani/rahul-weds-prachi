@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rahul weds Prachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/poster.jpg">
+<style>
+/* VOICE occasion: a Hindu wedding invitation, regal and warm
+   IDEA the guest's own video envelope: tap the wax seal, it opens, and the card becomes a palace at sunset
+   PICTURE the embossed rose envelope (poster + real opening clip), then the palace arch with bride and groom on every page
+   COLOUR sunset peach sky, antique gold, bridal red for names, deep brown ink
+   TYPE Pinyon Script names, Cormorant Garamond text, Tiro Devanagari for Sanskrit and Hindi
+   LAYOUT one 9:16 card per screen; text lives inside the arch's sky, a sticker crowns each arch */
+:root{--ink:#3e1d14;--ink2:#5a2c1f;--name:#8e2a1c;--gold:#9a7337;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+[hidden]{display:none!important}
+body{background:#1e120d;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;overflow:hidden}
+body::before{content:'';position:fixed;inset:-40px;background:url(img/scene.jpg) center/cover;filter:blur(28px) brightness(.45);z-index:0}
+p,h1,h2{margin:0;font-weight:inherit}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+.card{position:relative;height:max(100svh,600px);aspect-ratio:9/16;flex:none;overflow:hidden;container-type:size;background:#d9b99c}
+.stage{position:fixed;inset:0;z-index:5;display:grid;place-items:center;overflow:hidden;transition:opacity .9s ease}
+.stage.gone{opacity:0;pointer-events:none}
+.stage .card{cursor:pointer;outline:none}
+.stage video,.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ov{transition:opacity .4s ease}
+.playing .ov{opacity:0;pointer-events:none}
+.env-txt{position:absolute;left:24%;right:24%;top:21%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.env-txt svg{width:42%;height:auto}
+.env-txt .script{font-size:8cqw;margin-top:1cqw;white-space:nowrap}
+.env-txt .small{font-size:max(13px,3.2cqw)}
+.ring{position:absolute;left:38.2%;top:49.8%;width:23.6%;aspect-ratio:1;border-radius:50%;border:2px solid #f3dfb4;animation:pulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes pulse{from{transform:scale(.95);opacity:.95}to{transform:scale(1.45);opacity:0}}
+.stage .card:focus-visible .ring{border-color:#fff;border-width:3px}
+.hint{position:absolute;left:22%;right:22%;top:69%;text-align:center;font-style:italic;font-weight:600;color:var(--ink2);font-size:max(15px,3.6cqw);pointer-events:none}
+
+.site{position:fixed;inset:0;z-index:1;overflow-y:auto;scroll-snap-type:y mandatory;opacity:0;transition:opacity .6s ease;outline:none}
+.site.on{opacity:1}
+@media(max-height:599px){.site{scroll-snap-type:none}}
+.page{height:max(100svh,600px);display:grid;place-items:center;scroll-snap-align:start;overflow:hidden}
+.bg{transform-origin:50% 30%;transform:scale(1.12)}
+.ev .bg{transform:none}
+.dark .content{color:#fff7ec;text-shadow:0 1px 3px rgba(60,15,40,.8),0 0 14px rgba(60,15,40,.55)}
+.dark .content::before{background:radial-gradient(closest-side,rgba(70,20,60,.28),rgba(70,20,60,0))}
+.dark .deva{color:#ffe2b0}.dark .script{color:#ffe6c2}.dark .lede,.dark .small{color:#fbe9de}.dark .sched b,.dark a{color:#ffd9a0}.dark .dress{color:#fff1e2;border-color:#f3cf94;background:rgba(80,25,60,.3)}.dark .rule{filter:brightness(1.8)}
+.page.first .sticker{width:25%;top:4.5%}
+.page.first .bg{transition:transform 1.6s cubic-bezier(.3,0,.2,1)}
+.site:not(.on) .page.first .bg{transform:none}
+.content{position:absolute;left:var(--l,23%);right:var(--r,23%);top:var(--t,22.5%);bottom:var(--b,38.5%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.36em;font-size:2.9cqw;line-height:1.28;font-weight:600;text-shadow:0 0 10px rgba(255,236,220,.95),0 0 3px rgba(255,236,220,.9)}
+.content::before{content:'';position:absolute;inset:-6% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(255,234,218,.5),rgba(255,234,218,0));pointer-events:none}
+.site.on .content>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.site.on .content>*:nth-child(2){animation-delay:.08s}.site.on .content>*:nth-child(3){animation-delay:.16s}.site.on .content>*:nth-child(4){animation-delay:.24s}.site.on .content>*:nth-child(5){animation-delay:.32s}.site.on .content>*:nth-child(6){animation-delay:.4s}.site.on .content>*:nth-child(7){animation-delay:.48s}.site.on .content>*:nth-child(8){animation-delay:.56s}.site.on .content>*:nth-child(n+9){animation-delay:.64s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.sticker{position:absolute;left:50%;top:6.5%;width:23%;height:auto;transform:translateX(-50%) rotate(-5deg);overflow:visible}
+.deva{font-family:'Tiro Devanagari Hindi',serif;color:#6b3d10;font-size:1.04em}
+.shloka{font-family:'Tiro Devanagari Hindi',serif;font-size:max(13px,.86em);color:var(--ink2);line-height:1.5}
+.script{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--name);font-size:2.5em;line-height:1.05}
+.with{font-style:italic;color:var(--ink2);margin-block:-.4em}
+.small{font-size:max(13px,.92em);color:var(--ink2)}
+.parents{font-weight:700;font-size:1.06em}
+.lede{font-style:italic;color:var(--ink2)}
+.rule{width:8em;height:.75em;flex:none}
+strong{font-weight:700}
+.sched{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:auto auto;column-gap:.7em;text-align:left}
+.sched li{display:contents}
+.sched b{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--name)}
+.dress{border:1px solid var(--gold);padding:.12em .8em;border-radius:99px;font-style:italic;color:var(--ink2);font-size:max(13px,.92em);background:rgba(255,240,226,.45)}
+a{color:var(--name);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.2em}
+.cue{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,240,215,.8);background:rgba(60,30,15,.35);color:#fff5e4;cursor:pointer;display:grid;place-items:center}
+.cue svg{width:18px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.again{font:inherit;font-weight:700;color:var(--name);background:rgba(255,240,226,.55);border:1px solid var(--gold);border-radius:99px;padding:.3em 1.1em;min-height:40px;cursor:pointer}
+.dots{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;z-index:6}
+.dots button{width:24px;height:24px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:'';width:7px;height:7px;border-radius:50%;border:1px solid #f6e3bd;background:rgba(40,20,10,.35);transition:background .3s,transform .3s}
+.dots button[aria-current=true]::before{background:#f6e3bd;transform:scale(1.3)}
+.petal{position:fixed;top:-4vh;width:11px;height:15px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#f7d7cb,#d6948a);pointer-events:none;z-index:7;animation:fall var(--d) linear var(--dl) forwards}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg class="defs" aria-hidden="true"><defs id="defs">
+  <radialGradient id="gPetal"><stop offset="0" stop-color="#f8e2d8"/><stop offset=".7" stop-color="#e8b6a8"/><stop offset="1" stop-color="#d09686"/></radialGradient>
+  <radialGradient id="gRose"><stop offset="0" stop-color="#f2c9bc"/><stop offset="1" stop-color="#c98777"/></radialGradient>
+  <linearGradient id="gLeaf" x2="1"><stop offset="0" stop-color="#a9b28d"/><stop offset="1" stop-color="#7b8761"/></linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#f6e4b0"/><stop offset=".35" stop-color="#d9b46c"/><stop offset=".7" stop-color="#a97c3a"/><stop offset="1" stop-color="#e2c27c"/></linearGradient>
+  <linearGradient id="gFlame" x2="0" y2="1"><stop offset="0" stop-color="#fff0c6"/><stop offset=".45" stop-color="#f1bf66"/><stop offset="1" stop-color="#d9784b"/></linearGradient>
+  <linearGradient id="gDrum" x2="0" y2="1"><stop offset="0" stop-color="#e6b6a8"/><stop offset=".5" stop-color="#d39b8b"/><stop offset="1" stop-color="#b47465"/></linearGradient>
+  <radialGradient id="gMedal" cx=".5" cy=".42"><stop offset="0" stop-color="#fdf3ea"/><stop offset=".7" stop-color="#f3dccd"/><stop offset="1" stop-color="#e5bfab"/></radialGradient>
+  <filter id="emb" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="1.3" stdDeviation=".9" flood-color="#5a3a12" flood-opacity=".6"/><feDropShadow dx="0" dy="-.6" stdDeviation=".3" flood-color="#fff7e0" flood-opacity=".8"/></filter>
+  <filter id="stk" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2a1208" flood-opacity=".5"/></filter>
+  <symbol id="rule" viewBox="0 0 160 14"><path d="M4 7H62M98 7H156" stroke="#9a7337" stroke-width=".9"/><circle cx="68" cy="7" r="1.6" fill="#9a7337"/><circle cx="92" cy="7" r="1.6" fill="#9a7337"/><path d="M80 1L86 7L80 13L74 7Z" fill="#e2c27c" stroke="#9a7337" stroke-width=".7"/></symbol>
+</defs></svg>
+
+<div class="stage" id="stage">
+  <div class="card" id="env" role="button" tabindex="0" aria-label="Open the wedding invitation">
+    <video id="vid" src="img/open.mp4" poster="img/poster.jpg" muted playsinline preload="auto"></video>
+    <div class="env-txt ov"><svg viewBox="0 0 200 210" aria-hidden="true"><use href="#st-ganesha"/></svg><p class="script">Rahul &amp; Prachi</p><p class="small">31 January 2027, Jaipur</p></div>
+    <span class="ring ov"></span>
+    <p class="hint ov">Tap the seal to open your invitation</p>
+  </div>
+</div>
+
+<main class="site" id="site" tabindex="-1" hidden>
+  <section class="page first ev" id="invite" aria-label="Invitation">
+    <div class="card"><img class="bg" src="img/bg-invite.jpg" alt="Bride and groom beneath a palace arch at sunset">
+      <svg class="sticker" viewBox="0 0 200 210" role="img" aria-label="Lord Ganesha"><use href="#st-ganesha"/></svg>
+      <div class="content" style="--t:21%;--b:41%;--l:20%;--r:20%">
+        <p class="deva">॥ श्री गणेशाय नमः ॥</p>
+        <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+        <p class="parents">Smt. Meera &amp; Shri Rajesh Sharma</p>
+        <p class="small">invite you to the wedding of their son</p>
+        <h1 class="script">Rahul</h1>
+        <p class="with">with</p>
+        <p class="script">Prachi</p>
+        <p class="small">daughter of Smt. Kavita &amp; Shri Suresh Verma</p>
+        <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+        <p><strong>Sunday, 31 January 2027</strong><br>Jaipur, Rajasthan</p>
+      </div>
+      <button class="cue" data-go="1" aria-label="See the celebrations"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+  </section>
+
+  <section class="page ev" id="haldi" aria-label="Haldi">
+    <div class="card"><img class="bg" src="img/bg-haldi.jpg" alt="Marigold-garlanded palace arch in morning light" loading="lazy">
+      <div class="content" style="--t:15%;--b:45%;--l:19%;--r:19%">
+        <p class="deva">हल्दी</p>
+        <h2 class="script">Haldi</h2>
+        <p class="lede">Turmeric, marigolds and laughter as both families bless the couple.</p>
+        <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+        <p><strong>Friday, 29 January 2027</strong><br>10:00 AM onwards</p>
+        <p><strong>Sharma Niwas</strong><br>C-14 Civil Lines, Jaipur</p>
+        <p class="dress">Wear shades of yellow</p>
+        <a href="https://maps.google.com/?q=Civil+Lines+Jaipur">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page ev dark" id="sangeet" aria-label="Mehendi and Sangeet">
+    <div class="card"><img class="bg" src="img/bg-sangeet.jpg" alt="Lantern-lit palace terrace at dusk" loading="lazy">
+      <div class="content" style="--t:13%;--b:41%;--l:26%;--r:26%">
+        <p class="deva">मेहंदी एवं संगीत</p>
+        <h2 class="script">Mehendi &amp; Sangeet</h2>
+        <p class="lede">Henna by day, dholak and dance by night.</p>
+        <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+        <p><strong>Friday, 29 January 2027</strong></p>
+        <ul class="sched"><li><b>3:00 PM</b><span>Mehendi and chai</span></li><li><b>7:30 PM</b><span>Sangeet and dinner</span></li></ul>
+        <p><strong>Saraswati Vilas</strong><br>Amer Road, Jaipur</p>
+        <p class="dress">Greens and pastels, then sparkle</p>
+        <a href="https://maps.google.com/?q=Amer+Road+Jaipur">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page ev" id="vivah" aria-label="Wedding ceremony">
+    <div class="card"><img class="bg" src="img/bg-vivah.jpg" alt="Flower mandap with the sacred fire at sunset" loading="lazy">
+      <div class="content" style="--t:10%;--b:55%;--l:12%;--r:12%">
+        <p class="deva">शुभ विवाह</p>
+        <h2 class="script">Shubh Vivah</h2>
+        <p class="lede">Seven pheras around the sacred fire.</p>
+        <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+        <p><strong>Sunday, 31 January 2027</strong></p>
+        <ul class="sched"><li><b>6:00 PM</b><span>Baraat arrives</span></li><li><b>7:30 PM</b><span>Jaimala</span></li><li><b>8:00 PM</b><span>Dinner</span></li><li><b>10:15 PM</b><span>Pheras, shubh muhurat</span></li></ul>
+        <p><strong>Gulmohar Bagh</strong>, Tonk Road, Jaipur</p>
+        <p class="dress">Traditional Indian attire</p>
+        <a href="https://maps.google.com/?q=Tonk+Road+Jaipur">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="rsvp" aria-label="With love and RSVP">
+    <div class="card"><img class="bg" src="img/scene.jpg" alt="" loading="lazy">
+      <svg class="sticker" viewBox="0 0 200 210" role="img" aria-label="Mangal kalash"><use href="#st-kalash"/></svg>
+      <div class="content">
+        <p class="deva">स्वागताभिलाषी</p>
+        <h2 class="script">With love</h2>
+        <p class="small">Smt. Savitri Devi Sharma<br>Rohan &amp; Priya, Nikhil &amp; Isha Sharma<br>and the Sharma and Verma families</p>
+        <p class="small"><span class="deva">“मेरे चाचू की शादी में ज़रूर आना!”</span><br><em>Do come to my chachu’s wedding! Little Aadya</em></p>
+        <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+        <p class="small">Kindly reply by 20 January 2027</p>
+        <p>Rajesh Sharma <a href="tel:+915550102027">+91 555 010 2027</a><br>Suresh Verma <a href="tel:+915550101302">+91 555 010 1302</a></p>
+        <button class="again" id="again">Open the envelope again</button>
+      </div>
+    </div>
+  </section>
+</main>
+<nav class="dots" id="dots" hidden aria-label="Pages">
+  <button aria-label="Invitation"></button><button aria-label="Haldi"></button><button aria-label="Mehendi and Sangeet"></button><button aria-label="Wedding"></button><button aria-label="RSVP"></button>
+</nav>
+
+<script>
+{
+const f=n=>+n.toFixed(1);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function leaf(x,y,l,a){return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"><path d="M0 0C${f(l*.25)} ${f(-l*.3)} ${f(l*.7)} ${f(-l*.26)} ${f(l)} 0C${f(l*.7)} ${f(l*.26)} ${f(l*.25)} ${f(l*.3)} 0 0Z" fill="url(#gLeaf)" stroke="#6d7954" stroke-width=".6"/><path d="M1 0H${f(l*.85)}" stroke="#6d7954" stroke-width=".5" opacity=".7"/></g>`}
+function rose(x,y,r,rot=0){let s=`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})">`;
+  for(let i=0;i<7;i++)s+=`<ellipse cy="${f(-r*.52)}" rx="${f(r*.5)}" ry="${f(r*.5)}" transform="rotate(${f(i*51.4)})" fill="url(#gPetal)" stroke="#bf8474" stroke-width=".7"/>`;
+  s+=`<circle r="${f(r*.6)}" fill="url(#gRose)" stroke="#bf8474" stroke-width=".7"/>`;
+  [[.48,20],[.34,140],[.2,260]].forEach(([k,a])=>{const q=r*k;s+=`<path d="M${f(-q)} 0A${f(q)} ${f(q)} 0 1 1 ${f(q*.5)} ${f(q*.85)}" transform="rotate(${a})" fill="none" stroke="#a8685b" stroke-width=".9" stroke-linecap="round"/>`});
+  return s+`<circle r="${f(Math.max(1,r*.09))}" fill="#d6b377"/></g>`}
+function blossom(x,y,r){let s=`<g transform="translate(${f(x)} ${f(y)})">`;for(let i=0;i<5;i++)s+=`<ellipse cy="${f(-r*.55)}" rx="${f(r*.38)}" ry="${f(r*.55)}" transform="rotate(${i*72})" fill="#fbf3e9" stroke="#c9ae8c" stroke-width=".5"/>`;return s+`<circle r="${f(r*.25)}" fill="#d6b377"/></g>`}
+function marigold(x,y,r){let s='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2;s+=`<circle cx="${f(x+Math.cos(a)*r*.62)}" cy="${f(y+Math.sin(a)*r*.62*.8)}" r="${f(r*.4)}" fill="${i%2?'#e9a640':'#f1bd58'}" stroke="#c98a2e" stroke-width=".4"/>`}return s+`<circle cx="${x}" cy="${y}" r="${f(r*.42)}" fill="#e39a35"/><circle cx="${x}" cy="${y}" r="${f(r*.18)}" fill="#c47a26"/>`}
+
+// die-cut medallion with a rose wreath; inner art is drawn in its own box and fitted inside
+let wreath='';[[150,78],[128,72],[106,80],[84,72],[62,80],[40,74]].forEach(([a,rr],i)=>{const t=a*Math.PI/180;wreath+=leaf(100+Math.cos(t)*rr,108+Math.sin(t)*rr,13,a+(i%2?70:-70))});
+[[140,76,9],[118,82,7],[95,80,6],[66,82,7],[42,76,9]].forEach(([a,rr,r])=>{const t=a*Math.PI/180;wreath+=rose(100+Math.cos(t)*rr,108+Math.sin(t)*rr,r,a)});
+[[130,84],[106,88],[80,86],[54,84]].forEach(([a,rr])=>{const t=a*Math.PI/180;wreath+=blossom(100+Math.cos(t)*rr,108+Math.sin(t)*rr,4)});
+const base=`<g filter="url(#stk)"><circle cx="100" cy="104" r="97" fill="#fffaf2"/><circle cx="100" cy="104" r="89" fill="url(#gMedal)"/><circle cx="100" cy="104" r="89" fill="none" stroke="url(#gGold)" stroke-width="4"/><circle cx="100" cy="104" r="82" fill="none" stroke="#b08a52" stroke-width="1.8" stroke-dasharray="0 4.3" stroke-linecap="round"/></g>`;
+const medal=(inner,t)=>base+`<g transform="${t}" filter="url(#emb)">${inner}</g>`+wreath;
+
+const ear=`<path d="M74 82C50 64 26 82 30 108C33 130 56 140 76 124Z" fill="url(#gGold)" stroke="#7d5a26"/><path d="M70 90C54 80 40 92 42 108C44 122 58 128 70 118" fill="none" stroke="#9a7434" stroke-width="1.1"/><path d="M64 96C54 92 48 100 50 108C52 116 60 118 66 114" fill="none" stroke="#c98a7a" stroke-width="1.6" stroke-dasharray="0 3.2" stroke-linecap="round"/><circle cx="34" cy="112" r="2.6" fill="#c9786a"/>`;
+let beads='';for(let x=76;x<=124;x+=6)beads+=`<circle cx="${x}" cy="71" r="1.5" fill="#fff2cc"/>`;
+const ganesha=`${ear}<g transform="translate(200 0) scale(-1 1)">${ear}</g>
+<path d="M80 116Q100 132 120 116" fill="none" stroke="#c9786a" stroke-width="3.2" stroke-dasharray="0 4.4" stroke-linecap="round"/>
+<path d="M72 74C70 96 78 108 88 114L112 114C122 108 130 96 128 74Z" fill="url(#gGold)" stroke="#7d5a26"/>
+<path d="M74 66C76 46 90 36 100 22C110 36 124 46 126 66Z" fill="url(#gGold)" stroke="#7d5a26"/>
+<path d="M82 64C84 52 92 44 100 34C108 44 116 52 118 64" fill="none" stroke="#9a7434" stroke-width=".9"/>
+<path d="M100 40C106 48 106 56 100 58C94 56 94 48 100 40Z" fill="#c9786a" stroke="#7d5a26" stroke-width=".7"/>
+<path d="M100 22V12" stroke="#7d5a26" stroke-width="1.6"/><circle cx="100" cy="10" r="3.6" fill="url(#gGold)" stroke="#7d5a26" stroke-width=".8"/>
+<rect x="70" y="66" width="60" height="10" rx="3" fill="url(#gGold)" stroke="#7d5a26"/>${beads}
+<path d="M70 70q-8-2-10 4M130 70q8-2 10 4" fill="none" stroke="#7d5a26" stroke-width="1.4"/>
+<path d="M82 88Q89 84 96 88M104 88Q111 84 118 88" fill="none" stroke="#6a4a1e" stroke-width="1.3"/>
+<path d="M84 93Q89 89 94 93Q89 96 84 93ZM106 93Q111 89 116 93Q111 96 106 93Z" fill="#4a2e14"/>
+<path d="M94 77Q100 90 106 77" fill="none" stroke="#a9483c" stroke-width="2.2" stroke-linecap="round"/><circle cx="100" cy="85" r="2.2" fill="#a9483c"/>
+<path d="M111 106C120 114 120 124 115 130C114 120 111 114 107 110Z" fill="#fbf1df" stroke="#7d5a26" stroke-width=".8"/>
+<path d="M89 100C88 124 93 138 87 152C82 162 72 165 68 159C65 154 69 149 74 151C77 152 77 156 75 158C84 160 95 156 99 146C104 134 108 120 111 100Z" fill="url(#gGold)" stroke="#7d5a26"/>
+<path d="M91 112Q100 116 109 112M91 122Q99 126 107 121M90 132Q97 135 104 130M89 142Q95 144 100 139" fill="none" stroke="#8a6328" stroke-width=".9"/>`;
+const kalash=['-160','-125','-90','-55','-20'].map(a=>leaf(60,52,34,+a)).join('')+`<ellipse cx="60" cy="40" rx="15" ry="17" fill="#b07f55" stroke="#7d5636"/><path d="M52 30q8 4 16 0M50 40q10 5 20 0" stroke="#8c6340" fill="none" stroke-width=".7"/><path d="M60 23q-3-8-8-10M60 23q2-9 7-11" stroke="#7d5636" fill="none"/><ellipse cx="60" cy="58" rx="21" ry="5" fill="#c9a263" stroke="#94703c"/><path d="M46 60h28l-3 8H49z" fill="url(#gGold)" stroke="#94703c" stroke-width=".8"/><path d="M48 64h24" stroke="#b8786a" stroke-width="2.2"/><path d="M49 68C26 74 22 104 42 116H78C98 104 94 74 71 68Z" fill="url(#gGold)" stroke="#94703c"/><path d="M33 80Q60 88 87 80" fill="none" stroke="#f3e0b6"/><text x="60" y="106" text-anchor="middle" font-family="Tiro Devanagari Hindi,serif" font-size="19" fill="#8e2a1c">ॐ</text><ellipse cx="60" cy="117" rx="20" ry="3.5" fill="#94703c"/>`;
+const haldi=leaf(40,56,30,200)+leaf(120,56,30,-20)+leaf(46,50,26,232)+leaf(114,50,26,-52)+`<path d="M18 58H142C138 86 112 100 80 100C48 100 22 86 18 58Z" fill="url(#gGold)" stroke="#94703c"/><path d="M28 74Q80 90 132 74" fill="none" stroke="#f3e0b6"/><ellipse cx="80" cy="102" rx="26" ry="4" fill="#94703c"/><ellipse cx="80" cy="58" rx="62" ry="10" fill="#e5b951" stroke="#94703c"/><ellipse cx="80" cy="58" rx="50" ry="6.5" fill="#efcd72"/>`+marigold(54,54,11)+marigold(102,55,12)+marigold(78,48,9);
+let zig='';for(let i=0;i<=10;i++)zig+=`${34+i*10.2},${i%2?30:70} `;
+const dholak=`<path d="M28 26C68 14 102 14 142 26V74C102 86 68 86 28 74Z" fill="url(#gDrum)" stroke="#9c6257"/><polyline points="${zig}" fill="none" stroke="#e5cc98" stroke-width="1.3"/>`+zig.trim().split(' ').map(p=>{const[x,y]=p.split(',');return `<circle cx="${x}" cy="${y}" r="1.8" fill="#c9a263"/>`}).join('')+`<ellipse cx="28" cy="50" rx="8" ry="24" fill="#f6ead9" stroke="#9c6257"/><ellipse cx="142" cy="50" rx="8" ry="24" fill="#f6ead9" stroke="#9c6257"/><path d="M104 97L144 61L152 69Z" fill="#c4ab80" stroke="#8a6b45" stroke-width=".8"/><path d="M124 79l6 6M132 72l6 6" stroke="#8a6b45" stroke-width=".7"/>`;
+const swag=(a,b,c)=>`<path d="M${a} 38Q${(a+b)/2} 56 ${b} 38" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="0 5" stroke-linecap="round"/>`;
+const vivah=`<rect x="16" y="32" width="8" height="90" fill="url(#gGold)" stroke="#94703c" stroke-width=".6"/><rect x="146" y="32" width="8" height="90" fill="url(#gGold)" stroke="#94703c" stroke-width=".6"/><path d="M8 36Q85 -10 162 36Z" fill="#e8bfb2" stroke="#a8824b"/>`+swag(24,64,'#e9a640')+swag(64,106,'#fbf3e9')+swag(106,146,'#e9a640')+`<rect x="48" y="110" width="74" height="12" fill="#b8786a"/><rect x="56" y="100" width="58" height="11" fill="#c98b7c"/><rect x="64" y="92" width="42" height="9" fill="#d9a596"/><path d="M48 110h74M56 100h58M64 92h42" stroke="#c9a263" stroke-width="1.2"/><path d="M85 42C96 60 104 72 98 85C95 93 75 93 72 85C66 72 76 62 85 42Z" fill="url(#gFlame)"/><path d="M85 62C91 71 93 79 90 85C88 89 82 89 80 85C77 79 80 71 85 62Z" fill="#fff3cf"/>`;
+const sym=(id,inner,t)=>`<symbol id="${id}" viewBox="0 0 200 210" overflow="visible">${medal(inner,t)}</symbol>`;
+document.getElementById('defs').insertAdjacentHTML('beforeend',
+  sym('st-ganesha',ganesha,'translate(100 100) scale(.98) translate(-100 -88)')+
+  sym('st-kalash',kalash,'translate(100 96) scale(1.02) translate(-60 -70)')+
+  sym('st-haldi',haldi,'translate(100 100) scale(.92) translate(-80 -64)')+
+  sym('st-dholak',dholak,'translate(100 100) scale(.9) translate(-90 -56)')+
+  sym('st-vivah',vivah,'translate(100 98) scale(.9) translate(-85 -76)'));
+
+const stage=document.getElementById('stage'),env=document.getElementById('env'),vid=document.getElementById('vid'),site=document.getElementById('site'),dots=document.getElementById('dots');
+const pages=[...site.querySelectorAll('.page')],dotBtns=[...dots.children];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let opened=false,shown=false;
+function petals(){if(reduce)return;for(let i=0;i<26;i++){const p=document.createElement('span');p.className='petal';p.style.left=rnd()*100+'vw';p.style.setProperty('--d',5+rnd()*3+'s');p.style.setProperty('--dl',rnd()*1.8+'s');p.style.setProperty('--x',(rnd()*30-15)+'vw');p.style.setProperty('--r',(rnd()*720-360)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),10000)}}
+function showSite(){
+  if(shown)return;shown=true;site.hidden=false;dots.hidden=false;site.scrollTop=0;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{site.classList.add('on');stage.classList.add('gone')}));
+  petals();site.focus({preventScroll:true});setTimeout(()=>{if(shown)stage.hidden=true},1000);
+}
+function open(){
+  if(opened)return;opened=true;env.classList.add('playing');
+  if(reduce){showSite();return}
+  const p=vid.play();if(p&&p.catch)p.catch(showSite);
+}
+vid.addEventListener('ended',showSite);
+vid.addEventListener('error',()=>{if(opened)showSite()});
+env.addEventListener('click',open);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+document.getElementById('again').addEventListener('click',()=>{
+  shown=false;opened=false;site.classList.remove('on');stage.hidden=false;stage.classList.remove('gone');env.classList.remove('playing');
+  vid.pause();vid.currentTime=0;setTimeout(()=>{if(!shown){site.hidden=true;dots.hidden=true}},600);env.focus();
+});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>pages[+b.dataset.go].scrollIntoView({behavior:reduce?'auto':'smooth'})));
+dotBtns.forEach((b,i)=>b.addEventListener('click',()=>pages[i].scrollIntoView({behavior:reduce?'auto':'smooth'})));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=pages.indexOf(e.target);dotBtns.forEach((d,j)=>d.setAttribute('aria-current',i===j))}}),{root:site,threshold:.55});
+pages.forEach(p=>io.observe(p));
+}
+</script>
+</body></html>
