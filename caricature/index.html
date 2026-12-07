@@ -104,10 +104,7 @@ p,h1,h2{margin:0}
 .btn.alt,#dab{box-shadow:0 4px 0 #d9a9a2,0 8px 14px rgba(85,20,40,.18)}
 .btn:active{translate:0 4px;box-shadow:0 0 0 transparent}
 .chip,.count span{box-shadow:0 3px 0 #e6c995,0 7px 12px rgba(85,40,20,.16)}
-/* finger or mouse tilt: the picture and the words move at different depths */
-.card>.art{transform:translate(calc(var(--tx,0)*-7px),calc(var(--ty,0)*-6px)) scale(1.035);transition:transform .35s ease-out}
-.card>.content{transform:translate(calc(var(--tx,0)*6px),calc(var(--ty,0)*5px));transition:transform .35s ease-out}
-.stage .front{transform:translateZ(90px) scale(.9) rotateY(calc(var(--tx,0)*9deg)) rotateX(calc(var(--ty,0)*-7deg));transition:transform .3s ease-out,opacity .25s ease}
+.stage .front{transform:translateZ(90px) scale(.9);transition:opacity .25s ease}
 .splash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* cover: two thick doors that swing inward on their hinges */
@@ -146,6 +143,10 @@ p,h1,h2{margin:0}
 .sound svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sound .off,.sound[aria-pressed=false] .on{display:none}
 .sound[aria-pressed=false] .off{display:inline}
+@media(orientation:portrait){.card{height:min(100svh,188vw)}.page{height:100svh}.site{scroll-snap-type:y mandatory}}
+@media(orientation:portrait){.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px}.hint{font-size:max(12px,.86em)}}
+/* while swiping, hold the looping animations so the phone only has to scroll */
+.site.scrolling :is(.bob,.dance,.wave,.beat,.eyes,.flame,.note,.swing,.burst,.thump,.twinkle,.petal){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal,.note{display:none}}
 </style></head><body>
 
@@ -794,29 +795,24 @@ $('again').addEventListener('click',()=>{
 // scroll parallax: p is how far a page is from rest (1 = one screen below, -1 = one above)
 if(!reduce){
   let queued=false;
-  const depth=()=>{queued=false;pages.forEach(page=>{
-    const r=page.getBoundingClientRect();if(!r.height)return;
+  const layers=pages.map(page=>({page,card:page.querySelector('.card'),text:page.querySelector('.content'),
+    top:page.querySelector('.px-top'),ground:page.querySelector('.px-ground'),
+    cast:[...page.querySelectorAll('.px-cast>g')].map(g=>({g,side:g.transform.baseVal.consolidate().matrix.e<180?-1:1}))}));
+  const depth=()=>{queued=false;layers.forEach(l=>{
+    const r=l.page.getBoundingClientRect();if(!r.height)return;
     const p=Math.max(-1,Math.min(1,r.top/r.height)),a=Math.abs(p),h=r.height;
-    page.querySelector('.card').style.transform=a>.002?`rotateX(${p*-16}deg) scale(${1-a*.07})`:'';
-    page.querySelector('.content').style.translate=`0 ${p*h*.16}px`;
-    page.querySelector('.px-top').style.translate=`0 ${-a*70}px`;
-    page.querySelector('.px-ground').style.translate=`0 ${p*45}px`;
-    page.querySelectorAll('.px-cast>g').forEach(g=>{
-      const side=g.transform.baseVal.consolidate().matrix.e<180?-1:1;
-      g.style.translate=`${side*a*150}px ${p*45}px`;
-    });
+    if(p===l.p)return;l.p=p; // pages that are fully off screen need no new styles
+    l.card.style.transform=a>.002?`rotateX(${p*-16}deg) scale(${1-a*.07})`:'';
+    l.text.style.translate=`0 ${p*h*.16}px`;
+    l.top.style.translate=`0 ${-a*70}px`;
+    l.ground.style.translate=`0 ${p*45}px`;
+    l.cast.forEach(({g,side})=>g.style.translate=`${side*a*150}px ${p*45}px`);
   })};
   site.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(depth)}},{passive:true});
 }
 
-/* depth follows the finger or mouse */
-if(!reduce){
-  const tilt=(x,y)=>{document.documentElement.style.setProperty('--tx',x.toFixed(2));document.documentElement.style.setProperty('--ty',y.toFixed(2))};
-  const follow=e=>tilt(Math.max(-1,Math.min(1,e.clientX/innerWidth*2-1)),Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1)));
-  addEventListener('pointermove',follow,{passive:true});
-  addEventListener('touchmove',e=>follow(e.touches[0]),{passive:true});
-  addEventListener('touchend',()=>tilt(0,0),{passive:true});
-}
+let settle=0;
+site.addEventListener('scroll',()=>{site.classList.add('scrolling');clearTimeout(settle);settle=setTimeout(()=>site.classList.remove('scrolling'),160)},{passive:true});
 
 /* countdown */
 const count=$('count'),muhurat=Date.parse('2027-01-31T18:00:00+05:30');
