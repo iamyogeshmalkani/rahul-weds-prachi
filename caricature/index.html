@@ -108,7 +108,7 @@ p,h1,h2{margin:0}
 .splash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* cover: two thick doors that swing inward on their hinges */
-.stage{position:fixed;inset:0;z-index:5;display:grid;place-items:center;overflow:hidden;transition:opacity .6s ease 1.5s}
+.stage{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;overflow:hidden;transition:opacity .6s ease 1.5s}
 .stage.open{opacity:0;pointer-events:none}
 .cover{cursor:pointer;perspective:900px;transform-style:preserve-3d;background:none;border:0;padding:0;font:inherit;color:inherit;overflow:visible}
 .stage .cover{transition:transform 1.9s cubic-bezier(.5,0,.3,1)}
@@ -254,7 +254,7 @@ p,h1,h2{margin:0}
 <nav class="dots" id="dots" hidden aria-label="Pages">
   <button aria-label="Invitation"></button><button aria-label="Haldi"></button><button aria-label="Mehendi and Sangeet"></button><button aria-label="Baraat"></button><button aria-label="Wedding"></button><button aria-label="RSVP"></button>
 </nav>
-<audio id="music" src="../audio/music.mp3" loop preload="auto"></audio>
+<audio id="music" src="../audio/caricature.m4a" loop preload="auto"></audio>
 <button class="sound" id="sound" type="button" aria-label="Music" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
 
 <script>
@@ -651,8 +651,13 @@ function splash(){
   bits=[];throwFrom(.14,.86,1);throwFrom(.86,.86,-1);
   last=performance.now();if(!frame)frame=requestAnimationFrame(draw);
 }
-let inHaldi=false;
-new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.7&&!inHaldi){inHaldi=true;splash()}else if(e.intersectionRatio<.2)inHaldi=false},{root:site,threshold:[0,.2,.7]}).observe(haldi);
+// heavy effects start only once the swiping stops on their page, not while passing it
+function whenStill(fn){return setTimeout(function wait(){if(site.classList.contains('scrolling'))setTimeout(wait,120);else fn()},200)}
+let inHaldi=false,haldiWait=0;
+new IntersectionObserver(([e])=>{
+  if(e.intersectionRatio>=.7&&!inHaldi){inHaldi=true;clearTimeout(haldiWait);haldiWait=whenStill(()=>{if(inHaldi)splash()})}
+  else if(e.intersectionRatio<.2){inHaldi=false;bits=[]} // leaving the page stops the powder
+},{root:site,threshold:[0,.2,.7]}).observe(haldi);
 hCard.addEventListener('click',e=>{if(!e.target.closest('a,button,.face-hit'))splash()});
 
 /* apply haldi: tap or rub a face; the powder sits under the eyes and lips */
@@ -754,8 +759,8 @@ function celebrate(left){
   launch();volley=setTimeout(()=>celebrate(left-1),rand(450,1000));
 }
 new IntersectionObserver(([e])=>{
-  if(e.intersectionRatio>=.7&&!inBarat){inBarat=true;celebrate(10)}
-  else if(e.intersectionRatio<.2){inBarat=false;clearTimeout(volley)}
+  if(e.intersectionRatio>=.7&&!inBarat){inBarat=true;clearTimeout(volley);whenStill(()=>{if(inBarat){clearTimeout(volley);celebrate(10)}})}
+  else if(e.intersectionRatio<.2){inBarat=false;clearTimeout(volley);rockets=[];sparks=[]}
 },{root:site,threshold:[0,.2,.7]}).observe($('barat'));
 bCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;wakeAudio();const b=bCard.getBoundingClientRect();launch((e.clientX-b.left)/b.width,Math.min(.7,(e.clientY-b.top)/b.height))});
 
