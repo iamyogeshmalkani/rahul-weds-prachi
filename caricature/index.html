@@ -95,7 +95,7 @@ p,h1,h2{margin:0}
 #barat .content{color:#fff1de}
 #barat .deva,#barat .title{color:#ffd98a}
 #barat .chip{color:var(--ink)}
-.hint{font-size:.86em;opacity:.85}
+.hint{font-size:.86em}
 #barat .card{cursor:pointer}
 .page{perspective:1100px}
 .title,.name{text-shadow:0 1px 0 #f3c9c0,0 2px 0 #e3a9a6,0 5px 9px rgba(85,20,40,.28)}
@@ -146,7 +146,48 @@ p,h1,h2{margin:0}
 @media(orientation:portrait){.card{height:min(100svh,188vw)}.page{height:100svh}.site{scroll-snap-type:y mandatory}}
 @media(orientation:portrait){.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px}.hint{font-size:max(12px,.86em)}}
 /* while swiping, hold the looping animations so the phone only has to scroll */
-.site.scrolling :is(.bob,.dance,.wave,.beat,.eyes,.flame,.note,.swing,.burst,.thump,.twinkle,.petal){animation-play-state:paused!important}
+.site.scrolling :is(.bob,.dance,.wave,.beat,.eyes,.flame,.note,.swing,.burst,.thump,.twinkle,.petal,.aarti){animation-play-state:paused!important}
+/* sangeet dhol, vivah pheras */
+#sangeet .card,#vivah .card{cursor:pointer}
+/* the bride's father circles the aarti thali at the door */
+.aarti{animation:aarti 2.6s linear infinite}
+@keyframes aarti{0%,100%{transform:translate(0,0)}25%{transform:translate(7px,-5px)}50%{transform:translate(0,-10px)}75%{transform:translate(-7px,-5px)}}
+/* rangoli tracing on the RSVP page */
+#rsvp .content{pointer-events:none}
+#rsvp .content>*{pointer-events:auto}
+.trace-hit{cursor:crosshair;pointer-events:all;touch-action:none}
+.trace-extra{opacity:0;transition:opacity .6s ease}
+.traced .trace-extra{opacity:1}
+.traced .bloom{animation:bloom 1.1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bloom{40%{transform:scale(1.12) rotate(12deg)}}
+#trace{--fill:0%;background:linear-gradient(90deg,#f9dc8f var(--fill),#fffaf2 var(--fill))}
+#trace.done{background:#f9dc8f}
+#rsvp .cheer{font-size:5.4cqw;top:47%}
+/* tap cues: a hand taps each interactive target with a ripple, and its hint pulses as a bright pill */
+.pill{display:inline-block;position:relative;background:#ffd23f;color:#552733;font-weight:800;border:2px solid #fffaf2;border-radius:99px;padding:.15em .95em;box-shadow:0 3px 0 #d39a1f,0 6px 14px rgba(85,40,20,.3)}
+.pill::after,.cue-btn::after{content:'';position:absolute;inset:-3px;border-radius:inherit;border:2.5px solid #ffd23f;opacity:0;pointer-events:none}
+.cue-btn{position:relative}
+.cueing :is(#dab,#trace){background:#ffd23f;border-color:#fffaf2;color:#552733}
+.cueing :is(.pill,.cue-btn){animation:cuepulse 1.6s ease-in-out infinite}
+.cueing :is(.pill,.cue-btn)::after{animation:pillring 1.6s ease-out infinite}
+@keyframes cuepulse{50%{transform:scale(1.07)}}
+@keyframes pillring{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(1.15,1.6)}}
+.cover-pill{transform-box:fill-box;transform-origin:center}
+.cueing .cover-pill{animation:cuepulse 1.6s ease-in-out infinite}
+.cue-target{transform-box:fill-box;transform-origin:50% 50%}
+.tap{--dx:3cqw;--dy:4cqw;position:absolute;width:0;height:0;z-index:4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+.cueing .tap{opacity:1;visibility:visible;transition:opacity .4s ease}
+.tap-ring{position:absolute;left:-8cqw;top:-8cqw;width:16cqw;height:16cqw;border-radius:50%;border:.8cqw solid #fffaf2;background:rgba(255,210,63,.3);box-shadow:0 0 0 .4cqw rgba(85,39,51,.5),inset 0 0 0 .4cqw rgba(85,39,51,.5)}
+.tap-hand{position:absolute;left:-5cqw;top:-1.25cqw;width:15cqw;height:15cqw;transform-origin:33% 8%;filter:drop-shadow(0 .7cqw .9cqw rgba(40,10,20,.45))}
+.cueing .tap-ring{animation:tapring 1.8s ease-out infinite}
+.cueing .tap-hand{animation:taphand 1.8s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes tapring{0%,30%{transform:scale(.25);opacity:0}36%{opacity:1}100%{transform:scale(1.3);opacity:0}}
+@keyframes taphand{0%,100%{transform:translate(var(--dx),var(--dy))}30%{transform:none}36%{transform:scale(.86)}48%{transform:none}72%{transform:translate(var(--dx),var(--dy))}}
+/* tracing: the hand circles the rangoli's ring instead of tapping */
+.tap.trace .tap-ring{left:-10.5cqw;top:-10.5cqw;width:21.0cqw;height:21.0cqw;border-width:.6cqw;border-style:dashed;background:none;animation:none}
+.cueing .tap.trace .tap-hand{animation:traceorbit 3.2s linear infinite}
+@keyframes traceorbit{0.0%{transform:translate(0.00cqw,-10.50cqw)}8.33%{transform:translate(5.25cqw,-9.09cqw)}16.67%{transform:translate(9.09cqw,-5.25cqw)}25.0%{transform:translate(10.50cqw,-0.00cqw)}33.33%{transform:translate(9.09cqw,5.25cqw)}41.67%{transform:translate(5.25cqw,9.09cqw)}50.0%{transform:translate(0.00cqw,10.50cqw)}58.33%{transform:translate(-5.25cqw,9.09cqw)}66.67%{transform:translate(-9.09cqw,5.25cqw)}75.0%{transform:translate(-10.50cqw,0.00cqw)}83.33%{transform:translate(-9.09cqw,-5.25cqw)}91.67%{transform:translate(-5.25cqw,-9.09cqw)}100.0%{transform:translate(-0.00cqw,-10.50cqw)}}
+.site.scrolling :is(.tap-ring,.tap-hand,.pill,.cue-btn),.page:not(.live) :is(.tap-ring,.tap-hand,.pill,.cue-btn){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal,.note{display:none}}
 </style></head><body>
 
@@ -193,8 +234,7 @@ p,h1,h2{margin:0}
       <h2 class="title">Haldi Hungama</h2>
       <p><button class="btn alt" id="dab" type="button" aria-live="polite">Tap their faces to apply haldi</button></p>
       <p class="chip">Friday, 29 January · 10:00 AM</p>
-      <p><b>Starland Gold</b><br>B-7, GT Karnal Road Industrial Area,<br>Ashok Vihar, Delhi 110033</p>
-      <p>Wear shades of yellow</p>
+      <p><b>Starland Gold</b> · Wear yellow</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Haldi: Rahul &amp; Prachi" data-dates="20270129T100000/20270129T130000"></div>
     </div>
   </div></section>
@@ -204,12 +244,11 @@ p,h1,h2{margin:0}
     <div class="content">
       <p class="deva">मेहंदी एवं संगीत</p>
       <h2 class="title">Mehendi &amp; Sangeet</h2>
-      <p>Bring your best moves. Rahul is on the dhol.</p>
       <p class="chip">Friday, 29 January 2027</p>
       <div class="sched"><b>3:00 PM</b><span>Mehendi and chai</span><b>7:30 PM</b><span>Sangeet and dinner</span></div>
-      <p><b>Starland Gold</b><br>B-7, GT Karnal Road Industrial Area,<br>Ashok Vihar, Delhi 110033</p>
-      <p>Greens and pastels, then sparkle</p>
+      <p><b>Starland Gold</b> · Wear greens &amp; pastels</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Mehendi &amp; Sangeet: Rahul &amp; Prachi" data-dates="20270129T150000/20270129T230000"></div>
+      <p class="hint"><span class="pill">Tap to play the dhol 🥁</span></p>
     </div>
   </div></section>
 
@@ -218,10 +257,9 @@ p,h1,h2{margin:0}
     <div class="content">
       <p class="deva">बारात आ गई!</p>
       <h2 class="title">Here Comes the Baraat</h2>
-      <p>Dulhe raja is at Prachi's door.<br>Dance your way in with us!</p>
       <p class="chip">Sunday, 31 January · 6:00 PM</p>
       <p><b>Starland Gold</b>, Ashok Vihar</p>
-      <p class="hint">Tap anywhere to burst crackers</p>
+      <p class="hint"><span class="pill">Tap for crackers 🎆</span></p>
     </div>
   </div></section>
 
@@ -232,9 +270,9 @@ p,h1,h2{margin:0}
       <h2 class="title">Shubh Vivah</h2>
       <p class="chip">Sunday, 31 January 2027</p>
       <div class="sched"><b>6:00 PM</b><span>Baraat arrives</span><b>7:30 PM</b><span>Jaimala</span><b>8:00 PM</b><span>Dinner</span><b>10:15 PM</b><span>Pheras, shubh muhurat</span></div>
-      <p><b>Starland Gold</b><br>B-7, GT Karnal Road Industrial Area,<br>Ashok Vihar, Delhi 110033</p>
-      <p>Traditional Indian attire</p>
+      <p><b>Starland Gold</b> · Traditional attire</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Wedding: Rahul &amp; Prachi" data-dates="20270131T180000/20270201T000000"></div>
+      <p class="hint"><span class="pill" id="vow" aria-live="polite">Tap for the seven pheras 🔥</span></p>
     </div>
   </div></section>
 
@@ -243,10 +281,9 @@ p,h1,h2{margin:0}
     <div class="content">
       <p class="deva">पधारिए</p>
       <h2 class="title">You're Coming, Right?</h2>
-      <p>The party is incomplete without you.</p>
       <div class="count" id="count"></div>
       <p><a class="btn" id="reply" target="_blank" rel="noopener">Reply on WhatsApp</a></p>
-      <p><button class="btn alt" id="again" type="button">Replay invitation</button></p>
+      <div class="links"><button class="btn alt" id="trace" type="button" aria-live="polite">Trace the rangoli ✍️</button><button class="btn alt" id="again" type="button">Replay invitation</button></div>
     </div>
   </div></section>
 </main>
@@ -296,7 +333,8 @@ function face(mood,she){
 }
 
 // groom: about 220 units tall, feet at (0,0)
-function groom({mood='smile',left=[-13,38],right=[13,38],lc='',rc='',lx='',rx=''}={}){
+// elder: grey sideburns, a moustache and a plain safa without the groom's kalgi
+function groom({mood='smile',left=[-13,38],right=[13,38],lc='',rc='',lx='',rx='',elder=false}={}){
   const coat='#f8ead0';
   return `<ellipse cy="2" rx="44" ry="6" fill="rgba(85,39,51,.16)"/>
   <path d="M-19 -26h15v18h-15zM4 -26h15v18H4z" fill="#fff8ea" ${soft}/>
@@ -309,13 +347,14 @@ function groom({mood='smile',left=[-13,38],right=[13,38],lc='',rc='',lx='',rx=''
   <g class="head">
     <circle cx="-50" cy="-134" r="10" fill="${SKIN}" ${soft}/><circle cx="50" cy="-134" r="10" fill="${SKIN}" ${soft}/>
     <path d="M-51 -150C-53 -108 -32 -92 0 -92C32 -92 53 -108 51 -150C51 -180 28 -192 0 -192C-28 -192 -51 -180 -51 -150Z" fill="${SKIN}" ${soft}/>
-    <path d="M-51 -158q-1 20 6 30q4 -16 9 -24zM51 -158q1 20 -6 30q-4 -16 -9 -24z" fill="#3a1c16"/>
+    <path d="M-51 -158q-1 20 6 30q4 -16 9 -24zM51 -158q1 20 -6 30q-4 -16 -9 -24z" fill="${elder?'#b8aeaa':'#3a1c16'}"/>
     <g class="paint"></g>
     ${at(0,-136,face(mood,false))}
+    ${elder?`<path d="M-17 -119Q-9 -128 0 -122Q9 -128 17 -119Q9 -114 0 -117Q-9 -114 -17 -119Z" fill="#e4dcd6" ${soft}/>`:''}
     <path d="M-55 -163C-62 -204 -28 -224 2 -219C40 -223 64 -198 55 -163Q30 -177 0 -176Q-30 -177 -55 -163Z" fill="#9c2b47" ${soft}/>
     <path d="M-53 -180Q-8 -210 46 -204M-55 -169Q2 -198 57 -188M-38 -204Q-12 -220 20 -217" fill="none" stroke="#e9bd62" stroke-width="3.2" stroke-linecap="round"/>
     <path d="M52 -176Q70 -152 62 -122L52 -128Q58 -150 46 -166Z" fill="#9c2b47" ${soft}/>
-    <path d="M3 -196C-9 -218 4 -234 18 -240C15 -224 21 -210 11 -196Z" fill="#fdf0d5" ${soft}/>${dot(4,-192,7,'#7d8f6a')}${dot(4,-192,3,'#e9bd62')}
+    ${elder?'':`<path d="M3 -196C-9 -218 4 -234 18 -240C15 -224 21 -210 11 -196Z" fill="#fdf0d5" ${soft}/>${dot(4,-192,7,'#7d8f6a')}${dot(4,-192,3,'#e9bd62')}`}
     <ellipse class="face-hit" cy="-136" rx="52" ry="46" fill="transparent"/>
   </g>
   ${arm(-24,-82,left[0],left[1],coat,lc,lx)}${arm(24,-82,right[0],right[1],coat,rc,rx)}`;
@@ -459,11 +498,32 @@ const banana=side=>`<g transform="scale(${side} 1)">${[[-8,-76,-14],[10,-62,16],
 // welcome: temple bells and a rangoli
 const bell=(x,n)=>at(x,22,anim('swing',`<path d="M0 0V${n}" stroke="#8a5a22" stroke-width="1.5"/><path d="M-10 ${n+18}Q-9 ${n} 0 ${n}Q9 ${n} 10 ${n+18}Z" fill="#d3a24c" ${soft}/>${dot(0,n+21,3,'#8a5a22')}`,-x/80));
 const rangoli=`<ellipse rx="52" ry="15" fill="#fcf1e3" stroke="#a8324f" stroke-width="3"/><ellipse rx="34" ry="9.5" fill="#e9bd62"/>${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return dot(Math.cos(a)*43,Math.sin(a)*12,3.5,i%2?'#7d8f6a':'#e0913a')}).join('')}<ellipse rx="16" ry="5" fill="#a8324f"/>`;
+// a round rangoli with a lotus in faint dotted chalk; the guest traces it and the colours fill in (art units, centred on 0,0)
+const quad=(p0,c,p1,n)=>Array.from({length:n},(_,k)=>{const t=k/(n-1),u=1-t;return [u*u*p0[0]+2*u*t*c[0]+t*t*p1[0],u*u*p0[1]+2*u*t*c[1]+t*t*p1[1]]});
+const turn=(pts,a)=>pts.map(([x,y])=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]);
+const ring=(r,n)=>Array.from({length:n+1},(_,k)=>[r*Math.cos(k/n*2*Math.PI),r*Math.sin(k/n*2*Math.PI)]);
+const petalPts=i=>turn([...quad([0,-12],[-15,-25],[0,-37],9),...quad([0,-37],[15,-25],[0,-12],9).slice(1)],i*Math.PI/4);
+const traceLines=[ring(41,48),ring(9,12),...Array.from({length:8},(_,i)=>petalPts(i))];
+const toD=pts=>'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');
+const TRACE=`<g class="trace"><mask id="traceMask" maskUnits="userSpaceOnUse" x="-64" y="-64" width="128" height="128"><g id="traceInk" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+  <g class="bloom cue-target"><circle r="52" fill="#fcf1e3" stroke="#a8324f" stroke-width="3"/><circle r="47" fill="none" stroke="#d3a24c" stroke-width="2.4" stroke-dasharray="0 5.5" stroke-linecap="round"/>
+  <path d="${traceLines.map(toD).join('')}" fill="none" stroke="#a8324f" stroke-width="2.2" stroke-dasharray="0 4.6" stroke-linecap="round" opacity=".45"/>
+  <g class="trace-lines" mask="url(#traceMask)"><path d="${toD(ring(41,48))}" fill="none" stroke="#e0913a" stroke-width="7"/><path d="${toD(ring(41,48))}" fill="none" stroke="#fff3dd" stroke-width="2.4" stroke-dasharray="0 6" stroke-linecap="round"/>
+    ${Array.from({length:8},(_,i)=>`<path d="${toD(petalPts(i))}Z" fill="${i%2?'#d4707f':'#a8324f'}" stroke="#82243c" stroke-width="1.4" stroke-linejoin="round"/><path d="${toD(turn([[0,-15],[0,-31]],i*Math.PI/4))}" stroke="#f2b705" stroke-width="2" stroke-linecap="round"/>`).join('')}
+    <circle r="9" fill="#f2b705" stroke="#e0913a" stroke-width="2.5"/></g>
+  <g class="trace-extra">${Array.from({length:8},(_,i)=>{const a=(i+.5)*Math.PI/4;return `<path transform="translate(${(31*Math.sin(a)).toFixed(1)} ${(-31*Math.cos(a)).toFixed(1)}) rotate(${((i+.5)*45).toFixed(1)})" d="M0 4Q-4 0 0 -5Q4 0 0 4Z" fill="#7d8f6a"/>`}).join('')}${dot(0,0,3.6,'#a8324f')}</g></g>
+  <circle class="trace-hit" r="56" fill="transparent"/></g>`;
 // invitation: shri emblem for Ganesha's blessing
 const shri=at(180,42,`<circle r="17" fill="#fcf1e3" stroke="#d3a24c" stroke-width="3"/><text y="7" text-anchor="middle" font-family="'Tiro Devanagari Hindi',serif" font-size="19" fill="#a8324f">श्री</text>`);
 // baraat: wedding-night fairy lights
 const lights=y=>`<path d="M0 ${y}Q90 ${y+26} 180 ${y}Q270 ${y+26} 360 ${y}" fill="none" stroke="#8a5a22" stroke-width="1.2"/>${Array.from({length:25},(_,i)=>{const x=i*15,t=(x%180)/180;return dot(x,y+52*t*(1-t)+4,3.4,['#f2b705','#a8324f','#7d8f6a'][i%3])}).join('')}`;
 const thali=`<ellipse rx="15" ry="5" fill="#e9bd62" ${soft}/>${at(-4,-4,diya,.6)}${dot(6,-3,3.5,'#a8324f')}`;
+// aarti thali: a brass plate with a lit diya, roli for the tilak and marigolds, circled in welcome
+const aarti=`<ellipse rx="20" ry="6.5" fill="#d3a24c" ${soft}/><ellipse cy="-1" rx="15" ry="4" fill="#e9bd62"/>${marigold(-11,-2,4.2)}${marigold(12,-2,4.2,'#f2a52b')}${dot(5,-2,3,'#c0392b')}
+  ${at(-2,-4,`<path d="M-11 0H11Q8 9 0 9Q-8 9 -11 0Z" fill="#a8563a" ${soft}/><circle cy="-9" r="11" fill="rgba(255,214,120,.35)"/>${anim('flame','<path d="M0 -18C7 -8 7 -2 0 0C-7 -2 -7 -8 0 -18Z" fill="#f5a623"/><path d="M0 -10C3 -5 3 -2 0 -1C-3 -2 -3 -5 0 -10Z" fill="#fff0c6"/>')}`,.8)}`;
+// anaar: the pomegranate-shaped fountain cracker, a maroon pot banded in gold, lit on the ground
+const anaar=`<ellipse cy="1" rx="13" ry="3" fill="rgba(0,0,0,.28)"/><path d="M-4 -20C-4 -16 -12 -14 -12 -6C-12 1 12 1 12 -6C12 -14 4 -16 4 -20Z" fill="#a8324f" ${soft}/>
+  <path d="M-11 -7Q0 -3 11 -7" fill="none" stroke="#e9bd62" stroke-width="2.2" stroke-dasharray="0 3.6" stroke-linecap="round"/><path d="M-7 -14Q0 -12 7 -14" fill="none" stroke="#e9bd62" stroke-width="1.4"/><ellipse cy="-20" rx="4" ry="1.5" fill="#3a1a10"/>`;
 
 // intro: a carved palace arch and lotuses
 const jharokha=`<path d="M7 640V150Q7 92 62 74Q132 56 180 14Q228 56 298 74Q353 92 353 150V640" fill="none" stroke="#d3a24c" stroke-width="3"/><path d="M15 640V154Q15 100 66 82Q134 64 180 26Q226 64 294 82Q345 100 345 154V640" fill="none" stroke="#d3a24c" stroke-width="1"/>`;
@@ -483,6 +543,9 @@ const lampost=`<path d="M0 0V-168" stroke="#d3a24c" stroke-width="4"/><path d="M
 const elephant=`<ellipse cx="-8" cy="-30" rx="34" ry="27" fill="#b9aeb4" ${soft}/><path d="M-30 -14v18h13v-14M-2 -12v16h13v-18" fill="#b9aeb4" ${soft}/><circle cx="22" cy="-48" r="21" fill="#b9aeb4" ${soft}/><path d="M12 -62Q-14 -66 -6 -36Q4 -24 16 -38Z" fill="#cbbfc6" ${soft}/><path d="M38 -46Q58 -34 56 -60Q56 -74 66 -76" fill="none" stroke="#8a4a4f" stroke-width="11" stroke-linecap="round"/><path d="M38 -46Q58 -34 56 -60Q56 -74 66 -76" fill="none" stroke="#b9aeb4" stroke-width="8" stroke-linecap="round"/>${dot(28,-52,3,'#33150f')}<path d="M8 -68Q24 -78 38 -62L30 -58Z" fill="#a8324f" ${soft}/><path d="M-32 -50Q-8 -64 14 -46L10 -20Q-12 -12 -34 -24Z" fill="#a8324f" ${soft}/><path d="M-32 -26Q-12 -16 9 -23" fill="none" stroke="#e9bd62" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round"/>${marigold(66,-82,6)}`;
 
 /* ---------- scenes ---------- */
+// the vivah couple, drawn once behind the havan fire and once in front; the pheras show whichever side they are on
+const couple=side=>at(114,598,`<g class="walk ${side}"${side==='front'?' style="visibility:hidden"':''}>${anim('hop',anim('bob',groom({left:[14,34],right:[-14,34],lx:at(24,34,garland)})))}</g>`,.9)
+  +at(248,598,`<g class="walk ${side}"${side==='front'?' style="visibility:hidden"':''}>${anim('hop',anim('bob late',bride({left:[14,34],right:[-14,34],lx:at(22,34,garland)})))}</g>`,.9);
 const scenes={
   invite:backdrop()+deco(jharokha+at(147,13,GANESHA,.33))
     +at(30,598,kalash,.95)+at(332,598,kalash,.95)+at(62,626,lotus)+at(180,628,lotus,1.2)+at(300,626,lotus)
@@ -496,25 +559,23 @@ const scenes={
     +at(180,618,urli,.9)+at(180,590,kalash,.6),
   sangeet:backdrop('#d9a9b4','#f3dde4')+deco(beam(60,70,'#a8324f',0)+beam(180,0,'#d3a24c',-1)+beam(300,-70,'#7d8f6a',-2)+lights(4)+mirrorball+parasol(40,52,34,'#a8324f',0)+parasol(320,52,34,'#d3a24c',-2)+bangles(98,2)+bangles(262,2)+bangles(14,8)+bangles(346,8),false)
     +at(28,602,speaker,.9)+at(334,602,speaker,.9)
-    +at(104,600,anim('hop',anim('dance',bride({mood:'joy',left:[-44,-34],right:[44,-34],lx:at(-44,-34,mehendi),rx:at(44,-34,mehendi)}))),.9)
-    +at(258,600,anim('hop',anim('bob',groom({mood:'joy',left:[-8,32],right:[8,32]})
-      +at(0,-46,dhol,.76)+at(-32,-62,anim('beat',stick))+at(32,-62,anim('beat',`<g transform="scale(-1 1)">${stick}</g>`,-.28)))),.9)
+    +at(104,600,anim('jig',anim('hop',anim('dance',bride({mood:'joy',left:[-44,-34],right:[44,-34],lx:at(-44,-34,mehendi),rx:at(44,-34,mehendi)})))),.9)
+    +at(258,600,anim('jig',anim('hop',anim('bob',groom({mood:'joy',left:[-8,32],right:[8,32]})
+      +at(0,-46,anim('drum cue-target',dhol),.76)+at(-32,-62,anim('beat',stick))+at(32,-62,anim('beat',`<g transform="scale(-1 1)">${stick}</g>`,-.28))))),.9)
     +at(180,612,cone)+at(166,610,diya)+at(198,610,diya)
     +note(36,420,0,'#a8324f')+note(180,450,1,'#7d8f6a')+note(312,410,2,'#b8652c'),
   vivah:backdrop('#e9b9ae','#fbe3da')+deco(pillar(40,.6)+pillar(320,.6)+pillar(11)+pillar(349)+canopy,false)
     +at(22,606,banana(1))+at(338,606,banana(-1))
     +[96,134,228,266].map(x=>at(x,624,diya)).join('')
-    +at(114,598,anim('hop',anim('bob',groom({left:[14,34],right:[-14,34],lx:at(24,34,garland)}))),.9)
-    +at(248,598,anim('hop',anim('bob late',bride({left:[14,34],right:[-14,34],lx:at(22,34,garland)}))),.9)
-    +at(44,612,kalash,.8)+at(316,612,kalash,.8)+at(181,606,fire,.8)
+    +couple('back')+at(44,612,kalash,.8)+at(316,612,kalash,.8)+at(181,612,rangoli,.62)+at(181,606,anim('hearth cue-target',fire),.8)+couple('front')
     +heart(181,430,1.3,0)+heart(172,462,.9,1.4),
   rsvp:backdrop('#cfd5b4','#f6f1e2')+deco(bell(16,70)+bell(34,32)+bell(344,70)+bell(326,32))
-    +at(34,598,elephant,.84)+at(326,598,`<g transform="scale(-1 1)">${elephant}</g>`,.84)
-    +at(181,612,rangoli)
-    +at(134,600,anim('hop',anim('bob',groom({left:[20,26],right:[-20,26]}))),.82)
-    +at(230,600,anim('hop',anim('bob late',bride({left:[18,26],right:[-18,26]}))),.82)
-    +at(90,616,diya,1.2)+at(272,616,diya,1.2)
-    +heart(181,440,1.2,.5)+heart(50,440,1,1.6)+heart(316,440,1,2.4)
+    +at(34,612,elephant,.84)+at(326,612,`<g transform="scale(-1 1)">${elephant}</g>`,.84)
+    +at(181,374,TRACE,.92)
+    +at(134,618,anim('hop',anim('bob',groom({left:[20,26],right:[-20,26]}))),.76)
+    +at(230,618,anim('hop',anim('bob late',bride({left:[18,26],right:[-18,26]}))),.76)
+    +at(88,628,diya,1.1)+at(274,628,diya,1.1)
+    +heart(50,450,1,1.6)+heart(316,450,1,2.4)
 };
 /* ---------- the baraat at the bride's house ---------- */
 const recolour=(art,map)=>Object.entries(map).reduce((a,[from,to])=>a.split(from).join(to),art);
@@ -543,7 +604,10 @@ scenes.barat=backdrop('#5a2740','#2c1130')+deco(stars+moon+lights(40))
   +at(188,594,anim('march',anim('trot',horse()+rider('seat2'))),.72)
   +at(124,628,anim('march',anim('bob',kurta('#7d8f6a','#e9bd62',{mood:'joy',left:[-8,32],right:[8,32]})
     +at(0,-46,dhol,.76)+at(-32,-62,anim('beat',stick))+at(32,-62,anim('beat',`<g transform="scale(-1 1)">${stick}</g>`,-.28)))),.64)
-  +at(300,614,anim('bob',saree('#d3a24c','#9c2b47','#a8324f',{left:[2,32],right:[-26,22],lx:at(0,34,thali)})),.6)
+  // the bride's parents welcome the baraat at the door: her father circles the aarti thali, her mother greets with folded hands
+  +at(292,606,kurta('#e0913a','#fffaf4',{left:[-34,-26],right:[30,-4],lx:at(-34,-26,anim('aarti',aarti),1.25),elder:true}),.56)
+  +at(331,624,anim('bob',saree('#d3a24c','#9c2b47','#a8324f',{left:[20,14],right:[-20,14]})),.5)
+  +at(24,636,anaar)+at(178,634,anaar)+at(222,637,anaar)
   +note(24,440,.4,'#a8324f')+note(130,430,1.6,'#b8652c');
 
 // soft top-left light and lower-right shadow for each flat colour
@@ -596,11 +660,11 @@ document.getElementById('front').innerHTML=svg(`
     <text x="180" y="416" font-family="${serif}" font-weight="600" font-size="15">Starland Gold, Ashok Vihar, Delhi</text>
   </g>
   <circle class="sealring" cx="180" cy="500" r="43" fill="none" stroke="#b98a3d" stroke-width="2"/>
-  ${seal}
-  <text x="180" y="570" text-anchor="middle" font-family="${serif}" font-style="italic" font-weight="600" font-size="16" fill="#8a5a22">Tap the seal to open</text>`);
+  <g class="seal cue-target">${seal}</g>
+  <g class="cover-pill"><rect x="91" y="558" width="178" height="30" rx="15" fill="#d39a1f"/><rect x="91" y="555" width="178" height="30" rx="15" fill="#ffd23f" stroke="#fffaf2" stroke-width="2"/><text x="180" y="575.5" text-anchor="middle" font-family="'Baloo 2',system-ui,sans-serif" font-weight="800" font-size="15" fill="#552733">Tap the seal to open</text></g>`);
 
 /* ---------- links ---------- */
-document.querySelectorAll('.links').forEach(el=>{
+document.querySelectorAll('.links[data-venue]').forEach(el=>{
   const {venue,title,dates}=el.dataset;
   const link=(text,href,cls)=>`<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
   el.innerHTML=link('Directions','https://www.google.com/maps/search/?'+new URLSearchParams({api:1,query:venue}),'')
@@ -663,14 +727,16 @@ hCard.addEventListener('click',e=>{if(!e.target.closest('a,button,.face-hit'))sp
 /* apply haldi: tap or rub a face; the powder sits under the eyes and lips */
 const dabButton=$('dab'),faces=[...haldi.querySelectorAll('.head')].filter(h=>h.querySelector('.paint'));
 let dabs=0;
-const cheer=document.createElement('div');cheer.className='cheer';cheer.setAttribute('role','status');hCard.appendChild(cheer);
 const cheers={1:'Haldi lag gayi! 💛',4:'Aur lagao! 🙌',8:'Wah! Shagun ho gaya ✨',16:'Poora peela! 😄'};
-function shout(text){cheer.textContent=text;cheer.classList.remove('show');void cheer.offsetWidth;cheer.classList.add('show')}
+function shout(text,card=hCard){
+  let cheer=card.querySelector('.cheer');
+  if(!cheer){cheer=document.createElement('div');cheer.className='cheer';cheer.setAttribute('role','status');card.appendChild(cheer)}
+  cheer.textContent=text;cheer.classList.remove('show');void cheer.offsetWidth;cheer.classList.add('show')}
 // little flecks of powder fly off the finger
-function flecks(cx,cy){
-  const box=hCard.getBoundingClientRect();
-  for(let i=0;i<7;i++){const f=document.createElement('i');f.className='spark';f.style.left=(cx-box.left)+'px';f.style.top=(cy-box.top)+'px';
-    f.style.setProperty('--x',rand(-14,14)+'cqw');f.style.setProperty('--y',rand(-14,6)+'cqw');hCard.appendChild(f);setTimeout(()=>f.remove(),650)}
+function flecks(cx,cy,card=hCard,n=7,spread=14,colour=''){
+  const box=card.getBoundingClientRect();
+  for(let i=0;i<n;i++){const f=document.createElement('i');f.className='spark';f.style.left=(cx-box.left)+'px';f.style.top=(cy-box.top)+'px';if(colour)f.style.background=colour;
+    f.style.setProperty('--x',rand(-spread,spread)+'cqw');f.style.setProperty('--y',rand(-spread,spread*.45)+'cqw');card.appendChild(f);setTimeout(()=>f.remove(),650)}
 }
 function progress(){
   dabButton.style.setProperty('--fill',Math.min(100,dabs/8*100)+'%');
@@ -684,7 +750,7 @@ function dab(head,x,y){
   for(let i=0;i<5;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
     c.setAttribute('cx',x+rand(-7,7));c.setAttribute('cy',y+rand(-5,5));c.setAttribute('r',rand(5,11));c.setAttribute('fill',i%2?'#f6b800':'#ffc928');c.setAttribute('opacity',rand(.55,.9));mark.appendChild(c)}
   paint.appendChild(mark);while(paint.childNodes.length>60)paint.firstChild.remove();
-  dabs++;progress();
+  dabs++;progress();tried('haldi');
   if(cheers[dabs])shout(cheers[dabs]);
   if(dabs===8)splash();
   if(navigator.vibrate)navigator.vibrate(15);
@@ -726,16 +792,35 @@ function bang(){
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3);
   for(let i=0;i<14;i++)hiss(t+rand(.1,.75),'highpass',rand(2500,5000),rand(.08,.28),rand(.015,.045));
 }
+// the steady fizz of the anaar: looped noise through a band-pass filter
+let fizzSrc=null;
+function fizz(seconds){
+  if(!ac||muted||document.hidden)return;stopFizz();
+  const t=ac.currentTime,src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  src.buffer=noise;src.loop=true;f.type='bandpass';f.frequency.value=3200;f.Q.value=.7;
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.08,t+.3);g.gain.setValueAtTime(.08,t+seconds-.7);g.gain.exponentialRampToValueAtTime(.001,t+seconds);
+  src.connect(f).connect(g).connect(ac.destination);src.start(t);src.stop(t+seconds);fizzSrc=src;
+}
+function stopFizz(){try{if(fizzSrc)fizzSrc.stop()}catch(e){}fizzSrc=null}
 const bCard=$('barat').querySelector('.card'),sky=document.createElement('canvas');
 sky.className='splash';sky.setAttribute('aria-hidden','true');bCard.appendChild(sky);
 const sctx=sky.getContext('2d'),glows=['#ffd45c','#ff6b8b','#8ee6a8','#ff9a3c','#fff3d0','#c79bff'];
 let rockets=[],sparks=[],skyFrame=0,skyLast=0,SW=0,SH=0,volley=0,inBarat=false;
 function launch(x=rand(.12,.88),y=rand(.1,.58)){
-  if(reduce)return;
+  if(reduce)return;fitSky();
+  rockets.push({x:x*SW,y:SH*.86,to:y*SH,c:glows[Math.floor(rand(0,glows.length))]});
+  runSky();
+}
+function fitSky(){
   const d=Math.min(devicePixelRatio||1,2);
   if(SW!==bCard.clientWidth||SH!==bCard.clientHeight){SW=bCard.clientWidth;SH=bCard.clientHeight;sky.width=SW*d;sky.height=SH*d;sctx.setTransform(d,0,0,d,0,0)}
-  rockets.push({x:x*SW,y:SH*.86,to:y*SH,c:glows[Math.floor(rand(0,glows.length))]});
-  if(!skyFrame){skyLast=performance.now();skyFrame=requestAnimationFrame(paintSky)}
+}
+function runSky(){if(!skyFrame){skyLast=performance.now();skyFrame=requestAnimationFrame(paintSky)}}
+// the anaar pots' mouths, in the 360 x 640 art
+const anaars=[[24,616],[178,614],[222,617]],gold=['#fff3d0','#ffd45c','#ffb347'];
+let fountainUntil=0;
+function lightAnaar(seconds){
+  if(reduce)return;fitSky();fountainUntil=performance.now()+seconds*1000;fizz(seconds);runSky();
 }
 function explode(r){
   const n=70,power=SW*rand(.55,.8);
@@ -745,13 +830,18 @@ function explode(r){
 }
 function paintSky(now){
   const dt=Math.min(.033,(now-skyLast)/1000);skyLast=now;sctx.clearRect(0,0,SW,SH);
+  const lit=now<fountainUntil;
+  if(lit)for(const [ax,ay] of anaars){const x=ax/360*SW,y=ay/640*SH;
+    for(let i=Math.round(rand(2,3.4)*dt*60);i>0;i--){const a=-Math.PI/2+rand(-.3,.3),v=SH*rand(.6,.85);
+      sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:gold[i%3],t:0,life:rand(.55,.95),g:SH*1.5,k:.6,w:1.7})}
+    sctx.globalAlpha=rand(.6,.95);sctx.fillStyle='#ffe7a8';sctx.beginPath();sctx.arc(x,y,rand(3,5.5),0,Math.PI*2);sctx.fill()}
   rockets=rockets.filter(r=>{r.y-=SH*1.3*dt;if(r.y<=r.to){explode(r);return false}
     sctx.strokeStyle=r.c;sctx.lineWidth=2.5;sctx.globalAlpha=.9;sctx.beginPath();sctx.moveTo(r.x,r.y);sctx.lineTo(r.x,r.y+16);sctx.stroke();return true});
   sparks=sparks.filter(p=>p.t<p.life);
-  for(const p of sparks){p.t+=dt;const drag=Math.exp(-2.6*dt),px=p.x,py=p.y;p.vx*=drag;p.vy=p.vy*drag+SH*.12*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-    sctx.globalAlpha=Math.max(0,1-p.t/p.life);sctx.strokeStyle=p.c;sctx.lineWidth=2.4;sctx.lineCap='round';sctx.beginPath();sctx.moveTo(px-p.vx*.03,py-p.vy*.03);sctx.lineTo(p.x,p.y);sctx.stroke()}
+  for(const p of sparks){p.t+=dt;const drag=Math.exp(-(p.k||2.6)*dt),px=p.x,py=p.y;p.vx*=drag;p.vy=p.vy*drag+(p.g||SH*.12)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    sctx.globalAlpha=Math.max(0,1-p.t/p.life);sctx.strokeStyle=p.c;sctx.lineWidth=p.w||2.4;sctx.lineCap='round';sctx.beginPath();sctx.moveTo(px-p.vx*.03,py-p.vy*.03);sctx.lineTo(p.x,p.y);sctx.stroke()}
   sctx.globalAlpha=1;
-  skyFrame=rockets.length||sparks.length?requestAnimationFrame(paintSky):0;
+  skyFrame=lit||rockets.length||sparks.length?requestAnimationFrame(paintSky):0;
 }
 // a volley of rockets for a few seconds each time the baraat page arrives
 function celebrate(left){
@@ -759,10 +849,163 @@ function celebrate(left){
   launch();volley=setTimeout(()=>celebrate(left-1),rand(450,1000));
 }
 new IntersectionObserver(([e])=>{
-  if(e.intersectionRatio>=.7&&!inBarat){inBarat=true;clearTimeout(volley);whenStill(()=>{if(inBarat){clearTimeout(volley);celebrate(10)}})}
-  else if(e.intersectionRatio<.2){inBarat=false;clearTimeout(volley);rockets=[];sparks=[]}
+  if(e.intersectionRatio>=.7&&!inBarat){inBarat=true;clearTimeout(volley);whenStill(()=>{if(inBarat){clearTimeout(volley);celebrate(10);lightAnaar(7)}})}
+  else if(e.intersectionRatio<.2){inBarat=false;clearTimeout(volley);rockets=[];sparks=[];fountainUntil=0;stopFizz()}
 },{root:site,threshold:[0,.2,.7]}).observe($('barat'));
-bCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;wakeAudio();const b=bCard.getBoundingClientRect();launch((e.clientX-b.left)/b.width,Math.min(.7,(e.clientY-b.top)/b.height))});
+bCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;tried('barat');wakeAudio();if(performance.now()>fountainUntil)lightAnaar(5);const b=bCard.getBoundingClientRect();launch((e.clientX-b.left)/b.width,Math.min(.7,(e.clientY-b.top)/b.height))});
+
+/* sangeet: tap to play the dhol; a bass "dhin" thump and a treble "ta" slap, synthesised */
+function dhin(t){
+  const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+  o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(58,t+.2);
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.9,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.52);hiss(t,'lowpass',600,.35,.08);
+}
+function ta(t,peak=.55){
+  hiss(t,'bandpass',rand(1900,2600),peak,.09);hiss(t,'highpass',5000,peak*.3,.03);
+  const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
+  o.frequency.setValueAtTime(360,t);o.frequency.exponentialRampToValueAtTime(290,t+.07);
+  g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.09);
+}
+const sCard=$('sangeet').querySelector('.card'),jigs=[...sCard.querySelectorAll('.jig')],drum=sCard.querySelector('.drum');
+let beats=0;
+sCard.addEventListener('click',e=>{
+  if(e.target.closest('a,button'))return;
+  tried('sangeet');
+  wakeAudio();
+  if(ac&&!muted&&!document.hidden){const t=ac.currentTime+.02;
+    if(beats%2===0){dhin(t);ta(t,.3);ta(t+.17)}else{ta(t);ta(t+.11,.4);dhin(t+.22);ta(t+.22,.3)}}
+  beats++;
+  if(!reduce){jigs.forEach((j,i)=>j.animate([{transform:'none'},{transform:`translateY(-${i?10:14}px)`},{transform:'none'}],{duration:340,delay:i*60,easing:'ease-out'}));
+    drum.animate([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:200})}
+});
+
+/* vivah: each tap walks the couple once around the havan fire; one line per vow of saptapadi */
+const vCard=$('vivah').querySelector('.card'),vow=$('vow'),vowHint=vow.textContent;
+const VOWS=['Food and nourishment 🌾','Strength of body and mind','Prosperity, earned together','Happiness and harmony','Children and family','Long life, through all seasons','Friends for life 🤝'];
+// each walker: the copy behind the fire and the copy in front; they start on opposite sides, left and right
+const walkers=[0,1].map(i=>({x:i?248:114,start:i?0:Math.PI,back:vCard.querySelectorAll('.walk.back')[i],front:vCard.querySelectorAll('.walk.front')[i]}));
+let pheras=0,walkFrame=0,queued=0;
+function setWalk(th){
+  walkers.forEach(w=>{const a=w.start+th,s=Math.sin(a),dx=(181+67*Math.cos(a)-w.x)/.9,dy=(13*s-Math.abs(Math.sin(th*7))*5)/.9;
+    const tf=th?`translate(${dx.toFixed(1)} ${dy.toFixed(1)}) scale(${(1+.06*s).toFixed(3)})`:'';
+    const ahead=th>0&&s>.05;
+    [w.back,w.front].forEach(g=>{if(tf)g.setAttribute('transform',tf);else g.removeAttribute('transform')});
+    w.front.style.visibility=ahead?'visible':'hidden';w.back.style.visibility=ahead?'hidden':'visible'});
+}
+function rain(card,n,colours){
+  for(let i=0;i<n;i++){const p=document.createElement('i'),d=rand(4,7),dl=rand(0,1.6);p.className='petal';p.style.background=colours[i%colours.length];p.style.left=rand(0,100)+'%';
+    p.style.setProperty('--d',d+'s');p.style.setProperty('--dl',dl+'s');p.style.setProperty('--x',rand(-15,15)+'cqw');p.style.setProperty('--r',rand(-360,360)+'deg');
+    card.appendChild(p);setTimeout(()=>p.remove(),(d+dl)*1000)}
+}
+const shower=()=>rain(vCard,40,['#a8324f','#d4707f','#e0913a','#f2b705']);
+function phera(){
+  if(pheras>=7){shower();return}
+  pheras++;vow.textContent=`Phera ${pheras}/7 · ${VOWS[pheras-1]}`;
+  if(reduce){if(pheras===7)shower();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.min(1,(now-t0)/2600),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;setWalk(e*Math.PI*2);
+    if(t<1){walkFrame=requestAnimationFrame(step);return}
+    walkFrame=0;setWalk(0);if(pheras===7)shower();else if(queued){queued--;phera()}};
+  walkFrame=requestAnimationFrame(step);
+}
+vCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;tried('vivah');if(walkFrame){queued=Math.min(1,queued+1);return}phera()});
+function resetPheras(){cancelAnimationFrame(walkFrame);walkFrame=0;queued=0;pheras=0;setWalk(0);vow.textContent=vowHint}
+
+/* rsvp: trace the rangoli; its colours fill in under the finger */
+const rsvp=$('rsvp'),rCard=rsvp.querySelector('.card'),traceBtn=$('trace'),traceHint=traceBtn.textContent;
+const traceHit=rsvp.querySelector('.trace-hit'),ink=$('traceInk'),traceArt=rsvp.querySelector('.trace-lines');
+const NS='http://www.w3.org/2000/svg',samples=traceLines.flat().map(([x,y])=>({x,y,hit:false})),NEED=.62;
+let traced=0,traceDone=false,autoFrame=0,pen=null,penLast=null;
+function traceProgress(k){
+  k=traceDone?1:Math.min(.99,k??traced/samples.length/NEED);
+  traceBtn.style.setProperty('--fill',k*100+'%');
+  traceBtn.textContent=traceDone?'Rangoli complete ✓':`Tracing… ${Math.round(k*100)}%`;
+  traceBtn.classList.toggle('done',traceDone);
+}
+// a sample is traced when the finger passes within 8 units of it
+function cover(a,b){
+  const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy||1;
+  for(const s of samples){if(s.hit)continue;const t=Math.max(0,Math.min(1,((s.x-a.x)*dx+(s.y-a.y)*dy)/len));
+    if(Math.hypot(a.x+dx*t-s.x,a.y+dy*t-s.y)<8){s.hit=true;traced++}}
+}
+function completeTrace(){
+  if(traceDone)return;traceDone=true;cancelAnimationFrame(autoFrame);autoFrame=0;
+  const all=document.createElementNS(NS,'circle');all.setAttribute('r','64');all.setAttribute('fill','#fff');all.setAttribute('stroke','none');ink.appendChild(all);
+  rsvp.classList.remove('traced');void rCard.offsetWidth;rsvp.classList.add('traced');traceProgress();
+  const b=traceHit.getBoundingClientRect();
+  if(!reduce){flecks(b.left+b.width/2,b.top+b.height/2,rCard,10,22);flecks(b.left+b.width/2,b.top+b.height/2,rCard,8,18,'#a8324f')}
+  shout('Aapka ashirwad mil gaya 🙏',rCard);if(navigator.vibrate)navigator.vibrate(30);
+}
+function penAt(e){
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(traceArt.getScreenCTM().inverse());
+  if(penLast&&Math.hypot(p.x-penLast.x,p.y-penLast.y)<1.5)return;
+  if(!pen){pen=document.createElementNS(NS,'path');pen.setAttribute('d',`M${p.x.toFixed(1)} ${p.y.toFixed(1)}l0 .1`);ink.appendChild(pen)}
+  else pen.setAttribute('d',pen.getAttribute('d')+`L${p.x.toFixed(1)} ${p.y.toFixed(1)}`);
+  cover(penLast||p,p);penLast=p;traceProgress();
+  if(traced>=samples.length*NEED)completeTrace();
+}
+traceHit.addEventListener('pointerdown',e=>{tried('rsvp');if(traceDone||autoFrame)return;traceHit.setPointerCapture(e.pointerId);pen=null;penLast=null;penAt(e)});
+traceHit.addEventListener('pointermove',e=>{if(penLast&&!traceDone)penAt(e)});
+['pointerup','pointercancel'].forEach(t=>traceHit.addEventListener(t,()=>{pen=null;penLast=null}));
+// tracing must not scroll the page
+traceHit.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+// the button draws every line in, for keyboard and one-tap guests
+traceBtn.addEventListener('click',()=>{
+  tried('rsvp');
+  if(traceDone||autoFrame)return;
+  if(reduce){completeTrace();return}
+  const lines=traceLines.map(pts=>{const l=document.createElementNS(NS,'path');l.setAttribute('d',toD(pts));l.setAttribute('pathLength','1');l.setAttribute('stroke-dasharray','1 1');l.setAttribute('stroke-dashoffset','1');ink.appendChild(l);return l});
+  const from=Math.min(.99,traced/samples.length/NEED),t0=performance.now();
+  const step=now=>{const t=Math.min(1,(now-t0)/1500);lines.forEach(l=>l.setAttribute('stroke-dashoffset',1-t));traceProgress(from+(1-from)*t);
+    if(t<1)autoFrame=requestAnimationFrame(step);else{autoFrame=0;completeTrace()}};
+  autoFrame=requestAnimationFrame(step);
+});
+function resetTrace(){
+  cancelAnimationFrame(autoFrame);autoFrame=0;ink.replaceChildren();samples.forEach(s=>s.hit=false);traced=0;traceDone=false;pen=penLast=null;
+  rsvp.classList.remove('traced');traceBtn.textContent=traceHint;traceBtn.style.setProperty('--fill','0%');traceBtn.classList.remove('done');
+}
+
+/* tap cues: once a page settles, a hand taps its target and the hint pulses, until the guest tries it there */
+const HAND=`<svg class="tap-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14V4a2 2 0 0 1 4 0V9a2 2 0 0 1 4 0V10a2 2 0 0 1 4 0V11a2 2 0 0 1 4 0V14a8 8 0 0 1 -8 8H12c-2.8 0 -4.5 -.86 -5.99 -2.34l-3.6 -3.6a2 2 0 0 1 2.83 -2.82Z" fill="#fffaf2" stroke="#552733" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 9.5V13M14 10.5V13M18 11.5V13" stroke="#552733" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+const cues={};
+// (x,y) is the fingertip in the 360 x 640 art; dx/dy is where the hand rests between taps
+function addCue(id,host,box,x,y,{target=null,pill=null,trace=false,flare=false,dx,dy}={}){
+  const el=document.createElement('div');el.className='tap'+(trace?' trace':'');el.setAttribute('aria-hidden','true');
+  el.style.left=x/360*100+'%';el.style.top=y/640*100+'%';if(dx!=null)el.style.setProperty('--dx',dx+'cqw');if(dy!=null)el.style.setProperty('--dy',dy+'cqw');
+  el.innerHTML='<i class="tap-ring"></i>'+HAND;box.appendChild(el);
+  if(target)target.classList.add('cue-target');
+  cues[id]={host,target,pill,flare,done:false,inView:false,timer:0,nudges:0};
+}
+function showCue(id){
+  const c=cues[id];if(!c||c.done)return;
+  c.host.classList.add('cueing');clearTimeout(c.timer);c.nudges=0;
+  if(!reduce)c.timer=setTimeout(function again(){nudge(c);if(++c.nudges<4)c.timer=setTimeout(again,6000)},4000);
+}
+function hideCue(id){const c=cues[id];if(!c)return;c.host.classList.remove('cueing');clearTimeout(c.timer)}
+function tried(id){const c=cues[id];if(!c||c.done)return;c.done=true;hideCue(id)}
+// a gentle nudge when nothing has happened for a few seconds: the target wiggles (or the fire flares) and the hint hops
+function nudge(c){
+  if(!c.host.classList.contains('cueing')||site.classList.contains('scrolling'))return;
+  if(c.target)c.target.animate(c.flare?[{scale:'1'},{scale:'1.28'},{scale:'.94'},{scale:'1.1'},{scale:'1'}]:[{rotate:'0deg'},{rotate:'-8deg'},{rotate:'7deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:700,easing:'ease-in-out'});
+  if(c.pill)c.pill.animate([{translate:'0 0'},{translate:'0 -9px'},{translate:'0 0'},{translate:'0 -4px'},{translate:'0 0'}],{duration:650,easing:'ease-out'});
+}
+const cardOf=id=>$(id).querySelector('.card');
+addCue('cover',stage,$('front'),190,505,{target:stage.querySelector('.seal'),dx:5,dy:1});
+addCue('haldi',$('haldi'),cardOf('haldi'),120,480,{target:faces[0],pill:dabButton});
+addCue('sangeet',$('sangeet'),cardOf('sangeet'),262,556,{target:sCard.querySelector('.drum'),pill:$('sangeet').querySelector('.pill')});
+addCue('barat',$('barat'),cardOf('barat'),105,362,{pill:$('barat').querySelector('.pill')});
+addCue('vivah',$('vivah'),cardOf('vivah'),183,578,{target:vCard.querySelector('.hearth'),pill:vow,flare:true});
+addCue('rsvp',$('rsvp'),cardOf('rsvp'),181,374,{target:rsvp.querySelector('.bloom'),pill:traceBtn,trace:true});
+dabButton.classList.add('cue-btn');traceBtn.classList.add('cue-btn');
+const cueSeen=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id,c=cues[id];
+  if(e.intersectionRatio>=.7&&!c.inView){c.inView=true;whenStill(()=>setTimeout(()=>{if(c.inView&&opened)showCue(id)},600))}
+  else if(e.intersectionRatio<.2){c.inView=false;hideCue(id)}
+}),{root:site,threshold:[0,.2,.7]});
+['haldi','sangeet','barat','vivah','rsvp'].forEach(id=>cueSeen.observe($(id)));
+setTimeout(()=>{if(!opened)showCue('cover')},1200);
+function resetCues(){Object.keys(cues).forEach(id=>{cues[id].done=false;hideCue(id)});setTimeout(()=>{if(!opened)showCue('cover')},600)}
 
 /* page reveal and dots */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{
@@ -785,7 +1028,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause
 /* open and replay */
 site.inert=true;
 $('cover').addEventListener('click',()=>{
-  if(opened)return;opened=true;site.inert=false;site.scrollTop=0;
+  if(opened)return;opened=true;tried('cover');site.inert=false;site.scrollTop=0;
   stage.classList.add('open');wakeAudio();sound.hidden=false;dots.hidden=false;if(!muted)playMusic();
   seenTimer=setTimeout(()=>pages[0].classList.add('seen','live'),reduce?0:1000);
   hideTimer=setTimeout(()=>{stage.hidden=true;site.focus({preventScroll:true})},reduce?0:2200);
@@ -795,6 +1038,7 @@ $('again').addEventListener('click',()=>{
   stage.hidden=false;void stage.offsetWidth;stage.classList.remove('open');
   pages.forEach(p=>p.classList.remove('seen'));site.scrollTop=0;
   document.querySelectorAll('.paint').forEach(p=>p.replaceChildren());dabs=0;dabButton.textContent='Tap their faces to apply haldi';dabButton.style.setProperty('--fill','0%');dabButton.classList.remove('done');
+  resetPheras();resetTrace();resetCues();
 });
 
 // scroll parallax: p is how far a page is from rest (1 = one screen below, -1 = one above)
