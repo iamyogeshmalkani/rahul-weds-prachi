@@ -3,10 +3,10 @@
 <title>Rahul weds Prachi</title>
 <meta name="description" content="You are invited to the wedding of Rahul and Prachi, 31 January 2027, Delhi.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://iamyogeshmalkani.github.io/rahul-weds-prachi/caricature/">
+<meta property="og:url" content="https://iamyogeshmalkani.github.io/rahul-weds-prachi/kumaon/">
 <meta property="og:title" content="Rahul weds Prachi">
 <meta property="og:description" content="You are invited. Sunday, 31 January 2027, Delhi.">
-<meta property="og:image" content="https://iamyogeshmalkani.github.io/rahul-weds-prachi/caricature/preview.jpg">
+<meta property="og:image" content="https://iamyogeshmalkani.github.io/rahul-weds-prachi/kumaon/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,8 +147,28 @@ p,h1,h2{margin:0}
 @media(orientation:portrait){.card{height:min(100svh,188vw)}.page{height:100svh}.site{scroll-snap-type:y mandatory}}
 @media(orientation:portrait){.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px}.hint{font-size:max(12px,.86em)}}
 /* while swiping, hold the looping animations so the phone only has to scroll */
-.site.scrolling :is(.bob,.dance,.wave,.beat,.eyes,.flame,.note,.swing,.burst,.thump,.twinkle,.petal){animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal,.note{display:none}}
+.site.scrolling :is(.bob,.dance,.wave,.beat,.eyes,.flame,.note,.swing,.burst,.thump,.twinkle,.petal,.flake,.pour){animation-play-state:paused!important}
+/* january snow over the peaks on the invitation */
+.flake{position:absolute;top:-2%;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 .7cqw rgba(110,90,130,.45);opacity:0;pointer-events:none;animation:snow var(--d) linear var(--dl) infinite}
+@keyframes snow{10%,75%{opacity:var(--o)}50%{transform:translate(calc(var(--x) * -.6),calc(var(--fall) * .5))}to{opacity:0;transform:translate(var(--x),var(--fall))}}
+.page:not(.live) .flake{animation-play-state:paused}
+/* sangeet dhol, vivah pheras */
+#sangeet .card,#vivah .card{cursor:pointer}
+/* dhuli arghya: water poured from the lota */
+.pour{animation:pour .45s linear infinite}
+@keyframes pour{to{stroke-dashoffset:-9}}
+/* aipan tracing on the RSVP page */
+#rsvp .content{pointer-events:none}
+#rsvp .content>*{pointer-events:auto}
+.trace-hit{cursor:crosshair;pointer-events:all;touch-action:none}
+.trace-extra{opacity:0;transition:opacity .6s ease}
+.traced .trace-extra{opacity:1}
+.traced .bloom{animation:bloom 1.1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bloom{40%{transform:scale(1.12) rotate(12deg)}}
+#trace{--fill:0%;background:linear-gradient(90deg,#f6cdbf var(--fill),#fffaf2 var(--fill))}
+#trace.done{background:#f6cdbf}
+#rsvp .cheer{font-size:5.4cqw;top:47%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal,.note,.flake{display:none}}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="shades">
@@ -208,6 +228,7 @@ p,h1,h2{margin:0}
       <div class="sched"><b>3:00 PM</b><span>Mehendi and chai</span><b>7:30 PM</b><span>Sangeet and dinner</span></div>
       <p><b>Starland Gold</b> · Wear greens &amp; pastels</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Mehendi &amp; Sangeet: Rahul &amp; Prachi" data-dates="20270129T150000/20270129T230000"></div>
+      <p class="hint">Tap to play the dhol 🥁</p>
     </div>
   </div></section>
 
@@ -231,6 +252,7 @@ p,h1,h2{margin:0}
       <div class="sched"><b>6:00 PM</b><span>Baraat arrives</span><b>7:30 PM</b><span>Jaimala</span><b>8:00 PM</b><span>Dinner</span><b>10:15 PM</b><span>Pheras, shubh muhurat</span></div>
       <p><b>Starland Gold</b> · Pichhoda &amp; pahadi topi welcome</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Wedding: Rahul &amp; Prachi" data-dates="20270131T180000/20270201T000000"></div>
+      <p class="hint" id="vow" aria-live="polite">Tap for the seven pheras 🔥</p>
     </div>
   </div></section>
 
@@ -241,7 +263,7 @@ p,h1,h2{margin:0}
       <h2 class="title">You're Coming, Right?</h2>
       <div class="count" id="count"></div>
       <p><a class="btn" id="reply" target="_blank" rel="noopener">Reply on WhatsApp</a></p>
-      <p><button class="btn alt" id="again" type="button">Replay invitation</button></p>
+      <div class="links"><button class="btn alt" id="trace" type="button" aria-live="polite">Trace the Aipan ✍️</button><button class="btn alt" id="again" type="button">Replay invitation</button></div>
     </div>
   </div></section>
 </main>
@@ -310,7 +332,9 @@ const MUKUT=`<path d="M-56 -162L-63 -116L-50 -114L-45 -160Z" fill="#e9bd62" ${so
   <ellipse cx="-1" cy="-259" rx="6" ry="9" fill="#5f9a4a" ${soft}/><path d="M3 -264l7 2-6 4z" fill="#c0392b"/>${dot(1,-262,1.4,'#33150f')}`;
 
 // groom: about 220 units tall, feet at (0,0); Rahul wears the yellow Kumaoni kurta, guests stay cream
-function groom({mood='smile',left=[-13,38],right=[13,38],lc='',rc='',lx='',rx='',guest=false,mukut=false}={}){
+// pahadi topi: the dark boat-shaped cap the elders wear
+const TOPI=`<path d="M-51 -160L-45 -199Q0 -214 45 -199L51 -160Q0 -173 -51 -160Z" fill="#2f2a33" ${soft}/><path d="M-49 -165Q0 -177 49 -165" fill="none" stroke="#5a5260" stroke-width="2.4"/><path d="M-40 -200Q0 -207 40 -200" fill="none" stroke="#5a5260" stroke-width="1.6"/>`;
+function groom({mood='smile',left=[-13,38],right=[13,38],lc='',rc='',lx='',rx='',guest=false,mukut=false,topi=false,elder=false}={}){
   const coat=guest?'#f8ead0':'#f5cd5a';
   return `<ellipse cy="2" rx="44" ry="6" fill="rgba(85,39,51,.16)"/>
   <path d="M-19 -26h15v18h-15zM4 -26h15v18H4z" fill="#fff8ea" ${soft}/>
@@ -323,10 +347,11 @@ function groom({mood='smile',left=[-13,38],right=[13,38],lc='',rc='',lx='',rx=''
   <g class="head">
     <circle cx="-50" cy="-134" r="10" fill="${SKIN}" ${soft}/><circle cx="50" cy="-134" r="10" fill="${SKIN}" ${soft}/>
     <path d="M-51 -150C-53 -108 -32 -92 0 -92C32 -92 53 -108 51 -150C51 -180 28 -192 0 -192C-28 -192 -51 -180 -51 -150Z" fill="${SKIN}" ${soft}/>
-    <path d="M-51 -158q-1 20 6 30q4 -16 9 -24zM51 -158q1 20 -6 30q-4 -16 -9 -24z" fill="#3a1c16"/>
+    <path d="M-51 -158q-1 20 6 30q4 -16 9 -24zM51 -158q1 20 -6 30q-4 -16 -9 -24z" fill="${elder?'#b8aeaa':'#3a1c16'}"/>
     <g class="paint"></g>
     ${at(0,-136,face(mood,false))}
-    ${mukut?MUKUT:`<path d="M-55 -163C-62 -204 -28 -224 2 -219C40 -223 64 -198 55 -163Q30 -177 0 -176Q-30 -177 -55 -163Z" fill="#9c2b47" ${soft}/>
+    ${elder?`<path d="M-17 -119Q-9 -128 0 -122Q9 -128 17 -119Q9 -114 0 -117Q-9 -114 -17 -119Z" fill="#e4dcd6" ${soft}/>`:''}
+    ${topi?TOPI:mukut?MUKUT:`<path d="M-55 -163C-62 -204 -28 -224 2 -219C40 -223 64 -198 55 -163Q30 -177 0 -176Q-30 -177 -55 -163Z" fill="#9c2b47" ${soft}/>
     <path d="M-53 -180Q-8 -210 46 -204M-55 -169Q2 -198 57 -188M-38 -204Q-12 -220 20 -217" fill="none" stroke="#e9bd62" stroke-width="3.2" stroke-linecap="round"/>
     <path d="M52 -176Q70 -152 62 -122L52 -128Q58 -150 46 -166Z" fill="#9c2b47" ${soft}/>
     <path d="M3 -196C-9 -218 4 -234 18 -240C15 -224 21 -210 11 -196Z" fill="#fdf0d5" ${soft}/>${dot(4,-192,7,'#7d8f6a')}${dot(4,-192,3,'#e9bd62')}`}
@@ -479,6 +504,12 @@ const mango=(x,y,a=0,k=1)=>`<path transform="translate(${x} ${y}) rotate(${a}) s
 // kalash: pot of water with mango leaves and a coconut
 const kalash=`${mango(-8,-40,150)}${mango(8,-40,-150)}${mango(0,-42,180)}<ellipse cy="-43" rx="9" ry="11" fill="#8a5a3a" ${soft}/>
   <path d="M-13 -34H13L10 -28Q24 -18 18 -6Q12 2 0 2Q-12 2 -18 -6Q-24 -18 -10 -28Z" fill="#d3a24c" ${soft}/><path d="M-19 -14Q0 -8 19 -14" fill="none" stroke="#a8324f" stroke-width="3.5"/>`;
+// lota: the small brass water pot, tipped to pour
+const lota=`<g transform="rotate(-62)"><path d="M-5 -15H5L4 -11Q13 -6 12 2Q10 11 0 11Q-10 11 -12 2Q-13 -6 -4 -11Z" fill="#d3a24c" ${soft}/><ellipse cy="-15" rx="6.5" ry="2" fill="#e9bd62" ${soft}/><path d="M-11 0Q0 5 11 0" fill="none" stroke="#a8324f" stroke-width="2"/></g>`;
+// the bride's father at the door: dhuli arghya, water poured for the groom at dusk (drawn in the father's own units)
+const arghya=`<ellipse cx="-79" cy="44" rx="26" ry="7" fill="#d3a24c" ${soft}/><ellipse cx="-79" cy="42" rx="19" ry="4" fill="#bfe0f2"/>
+  <path d="M-67 -80Q-81 -58 -79 40" fill="none" stroke="rgba(214,238,255,.55)" stroke-width="6" stroke-linecap="round"/>
+  <path class="pour" d="M-67 -80Q-81 -58 -79 40" fill="none" stroke="#f2fbff" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/>`;
 const diya=`<path d="M-11 0H11Q8 9 0 9Q-8 9 -11 0Z" fill="#a8563a" ${soft}/>${anim('flame','<path d="M0 -15C6 -7 6 -2 0 0C-6 -2 -6 -7 0 -15Z" fill="#f5a623"/>')}`;
 const urli=`<ellipse rx="34" ry="9" fill="#e9bd62" ${soft}/><path d="M-34 0Q-28 22 0 22Q28 22 34 0Q18 9 0 9Q-18 9 -34 0Z" fill="#d3a24c" ${soft}/><ellipse rx="27" ry="6" fill="#f2b705"/>${marigold(-12,-2,6)}${marigold(10,-1,7,'#f2a52b')}`;
 // haldi: marigold strings tipped with mango leaves
@@ -499,6 +530,19 @@ const aipan=`<ellipse rx="56" ry="16" fill="#b5452c" ${soft}/><ellipse rx="49" r
   <ellipse rx="44" ry="11.5" fill="none" stroke="#fff6e6" stroke-width="2.6" stroke-dasharray="0 6" stroke-linecap="round"/>
   ${Array.from({length:8},(_,i)=>`<path transform="scale(1 .3) rotate(${i*45})" d="M0 -9Q-9 -22 0 -36Q9 -22 0 -9Z" fill="none" stroke="#fff6e6" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`).join('')}
   <ellipse rx="7" ry="2.4" fill="#fff6e6"/>`;
+// a geru chowki with a lotus in dotted biswar, traced in by the guest (art units, centred on 0,0)
+const quad=(p0,c,p1,n)=>Array.from({length:n},(_,k)=>{const t=k/(n-1),u=1-t;return [u*u*p0[0]+2*u*t*c[0]+t*t*p1[0],u*u*p0[1]+2*u*t*c[1]+t*t*p1[1]]});
+const turn=(pts,a)=>pts.map(([x,y])=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]);
+const ring=(r,n)=>Array.from({length:n+1},(_,k)=>[r*Math.cos(k/n*2*Math.PI),r*Math.sin(k/n*2*Math.PI)]);
+const traceLines=[ring(41,48),ring(9,12),...Array.from({length:8},(_,i)=>turn([...quad([0,-12],[-15,-25],[0,-37],9),...quad([0,-37],[15,-25],[0,-12],9).slice(1)],i*Math.PI/4))];
+const toD=pts=>'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');
+const TRACE=`<g class="trace"><mask id="traceMask" maskUnits="userSpaceOnUse" x="-64" y="-64" width="128" height="128"><g id="traceInk" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+  <g class="bloom"><rect x="-50" y="-50" width="100" height="100" rx="5" fill="${GERU}" ${soft}/><rect x="-45" y="-45" width="90" height="90" fill="none" stroke="${AW}" stroke-width="1.3"/>
+  ${[[-45,-45],[45,-45],[-45,45],[45,45]].map(([x,y])=>dot(x,y,3.2,AW)).join('')}<circle r="47" fill="none" stroke="${AW}" stroke-width="2.4" stroke-dasharray="0 5.5" stroke-linecap="round"/>
+  <path d="${traceLines.map(toD).join('')}" fill="none" stroke="${AW}" stroke-width="2.2" stroke-dasharray="0 4.6" stroke-linecap="round" opacity=".6"/>
+  <path class="trace-lines" d="${traceLines.map(toD).join('')}" fill="none" stroke="${AW}" stroke-width="2.8" stroke-linejoin="round" mask="url(#traceMask)"/>
+  <g class="trace-extra">${Array.from({length:8},(_,i)=>{const a=(i+.5)*Math.PI/4;return dot(31*Math.sin(a),-31*Math.cos(a),2.4,AW)}).join('')}${dot(0,0,3.6,AW)}</g></g>
+  <circle class="trace-hit" r="56" fill="transparent"/></g>`;
 // invitation: shri emblem for Ganesha's blessing
 const shri=at(180,42,`<circle r="17" fill="#fcf1e3" stroke="#d3a24c" stroke-width="3"/><text y="7" text-anchor="middle" font-family="'Tiro Devanagari Hindi',serif" font-size="19" fill="#a8324f">श्री</text>`);
 // baraat: wedding-night fairy lights
@@ -529,6 +573,9 @@ const lampost=`<path d="M0 0V-168" stroke="#d3a24c" stroke-width="4"/><path d="M
 const elephant=`<ellipse cx="-8" cy="-30" rx="34" ry="27" fill="#b9aeb4" ${soft}/><path d="M-30 -14v18h13v-14M-2 -12v16h13v-18" fill="#b9aeb4" ${soft}/><circle cx="22" cy="-48" r="21" fill="#b9aeb4" ${soft}/><path d="M12 -62Q-14 -66 -6 -36Q4 -24 16 -38Z" fill="#cbbfc6" ${soft}/><path d="M38 -46Q58 -34 56 -60Q56 -74 66 -76" fill="none" stroke="#8a4a4f" stroke-width="11" stroke-linecap="round"/><path d="M38 -46Q58 -34 56 -60Q56 -74 66 -76" fill="none" stroke="#b9aeb4" stroke-width="8" stroke-linecap="round"/>${dot(28,-52,3,'#33150f')}<path d="M8 -68Q24 -78 38 -62L30 -58Z" fill="#a8324f" ${soft}/><path d="M-32 -50Q-8 -64 14 -46L10 -20Q-12 -12 -34 -24Z" fill="#a8324f" ${soft}/><path d="M-32 -26Q-12 -16 9 -23" fill="none" stroke="#e9bd62" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round"/>${marigold(66,-82,6)}`;
 
 /* ---------- scenes ---------- */
+// the vivah couple, drawn once behind the havan fire and once in front; the pheras show whichever side they are on
+const couple=side=>at(114,598,`<g class="walk ${side}"${side==='front'?' style="visibility:hidden"':''}>${anim('hop',anim('bob',groom({left:[14,34],right:[-14,34],lx:at(24,34,garland),mukut:true})))}</g>`,.9)
+  +at(248,598,`<g class="walk ${side}"${side==='front'?' style="visibility:hidden"':''}>${anim('hop',anim('bob late',bride({left:[14,34],right:[-14,34],lx:at(22,34,garland)})))}</g>`,.9);
 const scenes={
   invite:backdrop()+deco(jharokha+at(147,13,GANESHA,.33))
     +at(30,598,kalash,.95)+at(332,598,kalash,.95)+at(62,626,lotus)+paun(170,634,false,1.75)+paun(192,612,true,1.65)+paun(170,590,false,1.55)+paun(192,570,true,1.45)+at(300,626,lotus)
@@ -542,25 +589,23 @@ const scenes={
     +at(180,618,urli,.9)+at(180,590,kalash,.6),
   sangeet:backdrop('#d9a9b4','#f3dde4',false)+deco(beam(60,70,'#a8324f',0)+beam(180,0,'#d3a24c',-1)+beam(300,-70,'#7d8f6a',-2)+lights(4)+mirrorball+parasol(40,52,34,'#a8324f',0)+parasol(320,52,34,'#d3a24c',-2)+bangles(98,2)+bangles(262,2)+bangles(14,8)+bangles(346,8),false)
     +at(28,602,speaker,.9)+at(334,602,speaker,.9)
-    +at(104,600,anim('hop',anim('dance',bride({mood:'joy',left:[-44,-34],right:[44,-34],lx:at(-44,-34,mehendi),rx:at(44,-34,mehendi)}))),.9)
-    +at(258,600,anim('hop',anim('bob',groom({mood:'joy',left:[-8,32],right:[8,32]})
-      +at(0,-46,dhol,.76)+at(-32,-62,anim('beat',stick))+at(32,-62,anim('beat',`<g transform="scale(-1 1)">${stick}</g>`,-.28)))),.9)
+    +at(104,600,anim('jig',anim('hop',anim('dance',bride({mood:'joy',left:[-44,-34],right:[44,-34],lx:at(-44,-34,mehendi),rx:at(44,-34,mehendi)})))),.9)
+    +at(258,600,anim('jig',anim('hop',anim('bob',groom({mood:'joy',left:[-8,32],right:[8,32]})
+      +at(0,-46,anim('drum',dhol),.76)+at(-32,-62,anim('beat',stick))+at(32,-62,anim('beat',`<g transform="scale(-1 1)">${stick}</g>`,-.28))))),.9)
     +at(180,612,cone)+at(166,610,diya)+at(198,610,diya)
     +note(36,420,0,'#a8324f')+note(180,450,1,'#7d8f6a')+note(312,410,2,'#b8652c'),
   vivah:backdrop('#e9b9ae','#fbe3da')+deco(pillar(40,.6)+pillar(320,.6)+pillar(11)+pillar(349)+canopy,false)
     +at(22,606,banana(1))+at(338,606,banana(-1))
     +[96,134,228,266].map(x=>at(x,624,diya)).join('')
-    +at(114,598,anim('hop',anim('bob',groom({left:[14,34],right:[-14,34],lx:at(24,34,garland),mukut:true}))),.9)
-    +at(248,598,anim('hop',anim('bob late',bride({left:[14,34],right:[-14,34],lx:at(22,34,garland)}))),.9)
-    +at(44,612,kalash,.8)+at(316,612,kalash,.8)+at(181,618,aipan,.8)+at(181,606,fire,.8)
+    +couple('back')+at(44,612,kalash,.8)+at(316,612,kalash,.8)+at(181,618,aipan,.8)+at(181,606,fire,.8)+couple('front')
     +heart(181,430,1.3,0)+heart(172,462,.9,1.4),
   rsvp:backdrop('#cfd5b4','#f6f1e2')+deco(bell(16,70)+bell(34,32)+bell(344,70)+bell(326,32))
-    +at(34,598,elephant,.84)+at(326,598,`<g transform="scale(-1 1)">${elephant}</g>`,.84)
-    +at(181,612,aipan)
-    +at(134,600,anim('hop',anim('bob',groom({left:[20,26],right:[-20,26]}))),.82)
-    +at(230,600,anim('hop',anim('bob late',bride({left:[18,26],right:[-18,26]}))),.82)
-    +at(90,616,diya,1.2)+at(272,616,diya,1.2)
-    +heart(181,440,1.2,.5)+heart(50,440,1,1.6)+heart(316,440,1,2.4)
+    +at(34,612,elephant,.84)+at(326,612,`<g transform="scale(-1 1)">${elephant}</g>`,.84)
+    +at(181,374,TRACE,.92)
+    +at(134,618,anim('hop',anim('bob',groom({left:[20,26],right:[-20,26]}))),.76)
+    +at(230,618,anim('hop',anim('bob late',bride({left:[18,26],right:[-18,26]}))),.76)
+    +at(88,628,diya,1.1)+at(274,628,diya,1.1)
+    +heart(50,450,1,1.6)+heart(316,450,1,2.4)
 };
 /* ---------- the baraat at the bride's house ---------- */
 const recolour=(art,map)=>Object.entries(map).reduce((a,[from,to])=>a.split(from).join(to),art);
@@ -599,8 +644,10 @@ scenes.barat=backdrop('#5a2740','#2c1130','night')+deco(stars+moon+lights(40))
   +at(188,594,anim('march',anim('trot',horse()+rider('seat2'))),.72)
   // a chholiya dancer leads with sword and shield, in a white chola and red turban
   +at(124,628,anim('march',anim('dance',kurta('#a8324f','#fffaf4',{mood:'joy',left:[-36,-34],right:[30,8],lx:at(-36,-34,sword),rx:at(30,8,shield)}),-.3)),.64)
-  +at(300,614,anim('bob',saree('#d3a24c','#9c2b47','#a8324f',{left:[2,32],right:[-26,22],lx:at(0,34,thali)})),.6)
-  +at(24,636,anaar)+at(178,634,anaar)+at(252,636,anaar)
+  // dhuli arghya: the bride's father pours water from a lota at the door; her mother holds the aarti thali
+  +at(292,606,kurta('#a8324f','#fffaf4',{left:[-30,10],right:[-48,22],lx:at(-30,10,lota),topi:true,elder:true})+arghya,.56)
+  +at(331,624,anim('bob',saree('#d3a24c','#9c2b47','#a8324f',{left:[2,32],right:[-26,22],lx:at(0,34,thali)})),.5)
+  +at(24,636,anaar)+at(178,634,anaar)+at(222,637,anaar)
   +note(24,440,.4,'#a8324f')+note(130,430,1.6,'#b8652c');
 
 // soft top-left light and lower-right shadow for each flat colour
@@ -665,7 +712,7 @@ document.getElementById('front').innerHTML=svg(`
   <text x="180" y="570" text-anchor="middle" font-family="${serif}" font-style="italic" font-weight="600" font-size="16" fill="#ffe3b0">Tap the seal to open</text>`);
 
 /* ---------- links ---------- */
-document.querySelectorAll('.links').forEach(el=>{
+document.querySelectorAll('.links[data-venue]').forEach(el=>{
   const {venue,title,dates}=el.dataset;
   const link=(text,href,cls)=>`<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
   el.innerHTML=link('Directions','https://www.google.com/maps/search/?'+new URLSearchParams({api:1,query:venue}),'')
@@ -690,6 +737,11 @@ petals($('haldi'),16,['#ffb703','#fb8500'],true);
 petals($('rsvp'),10,['#c8102e','#e0425a'],false); // buransh (rhododendron) petals
 petals($('vivah'),14,['#a8324f','#d4707f'],false);
 petals($('invite'),7,['#d4707f','#e6a8ac'],false);
+// january snow: a few dozen flakes over the peaks, behind the text, moved only by CSS
+if(!reduce){const card=$('invite').querySelector('.card'),text=card.querySelector('.content');
+  for(let i=0;i<36;i++){const f=document.createElement('i');f.className='flake';f.style.left=rand(1,99)+'%';
+    [['--s',rand(.7,1.7)+'cqw'],['--d',rand(9,16)+'s'],['--dl',rand(-16,0)+'s'],['--x',rand(-7,7)+'cqw'],['--fall',rand(55,76)+'cqh'],['--o',rand(.55,.95)]].forEach(([k,v])=>f.style.setProperty(k,v));
+    card.insertBefore(f,text)}}
 
 /* haldi powder splash, then the petals */
 const haldi=$('haldi'),hCard=haldi.querySelector('.card'),cv=document.createElement('canvas');
@@ -728,14 +780,17 @@ hCard.addEventListener('click',e=>{if(!e.target.closest('a,button,.face-hit'))sp
 /* apply haldi: tap or rub a face; the powder sits under the eyes and lips */
 const dabButton=$('dab'),faces=[...haldi.querySelectorAll('.head')].filter(h=>h.querySelector('.paint'));
 let dabs=0;
-const cheer=document.createElement('div');cheer.className='cheer';cheer.setAttribute('role','status');hCard.appendChild(cheer);
+
 const cheers={1:'Haldi lag gayi! 💛',4:'Aur lagao! 🙌',8:'Wah! Shagun ho gaya ✨',16:'Poora peela! 😄'};
-function shout(text){cheer.textContent=text;cheer.classList.remove('show');void cheer.offsetWidth;cheer.classList.add('show')}
+function shout(text,card=hCard){
+  let cheer=card.querySelector('.cheer');
+  if(!cheer){cheer=document.createElement('div');cheer.className='cheer';cheer.setAttribute('role','status');card.appendChild(cheer)}
+  cheer.textContent=text;cheer.classList.remove('show');void cheer.offsetWidth;cheer.classList.add('show')}
 // little flecks of powder fly off the finger
-function flecks(cx,cy){
-  const box=hCard.getBoundingClientRect();
-  for(let i=0;i<7;i++){const f=document.createElement('i');f.className='spark';f.style.left=(cx-box.left)+'px';f.style.top=(cy-box.top)+'px';
-    f.style.setProperty('--x',rand(-14,14)+'cqw');f.style.setProperty('--y',rand(-14,6)+'cqw');hCard.appendChild(f);setTimeout(()=>f.remove(),650)}
+function flecks(cx,cy,card=hCard,n=7,spread=14,colour=''){
+  const box=card.getBoundingClientRect();
+  for(let i=0;i<n;i++){const f=document.createElement('i');f.className='spark';f.style.left=(cx-box.left)+'px';f.style.top=(cy-box.top)+'px';if(colour)f.style.background=colour;
+    f.style.setProperty('--x',rand(-spread,spread)+'cqw');f.style.setProperty('--y',rand(-spread,spread*.45)+'cqw');card.appendChild(f);setTimeout(()=>f.remove(),650)}
 }
 function progress(){
   dabButton.style.setProperty('--fill',Math.min(100,dabs/8*100)+'%');
@@ -816,7 +871,7 @@ function fitSky(){
 }
 function runSky(){if(!skyFrame){skyLast=performance.now();skyFrame=requestAnimationFrame(paintSky)}}
 // the anaar pots' mouths, in the 360 x 640 art
-const anaars=[[24,616],[178,614],[252,616]],gold=['#fff3d0','#ffd45c','#ffb347'];
+const anaars=[[24,616],[178,614],[222,617]],gold=['#fff3d0','#ffd45c','#ffb347'];
 let fountainUntil=0;
 function lightAnaar(seconds){
   if(reduce)return;fitSky();fountainUntil=performance.now()+seconds*1000;fizz(seconds);runSky();
@@ -853,6 +908,117 @@ new IntersectionObserver(([e])=>{
 },{root:site,threshold:[0,.2,.7]}).observe($('barat'));
 bCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;wakeAudio();if(performance.now()>fountainUntil)lightAnaar(5);const b=bCard.getBoundingClientRect();launch((e.clientX-b.left)/b.width,Math.min(.7,(e.clientY-b.top)/b.height))});
 
+/* sangeet: tap to play the dhol; a bass "dhin" thump and a treble "ta" slap, synthesised */
+function dhin(t){
+  const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+  o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(58,t+.2);
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.9,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.52);hiss(t,'lowpass',600,.35,.08);
+}
+function ta(t,peak=.55){
+  hiss(t,'bandpass',rand(1900,2600),peak,.09);hiss(t,'highpass',5000,peak*.3,.03);
+  const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
+  o.frequency.setValueAtTime(360,t);o.frequency.exponentialRampToValueAtTime(290,t+.07);
+  g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.09);
+}
+const sCard=$('sangeet').querySelector('.card'),jigs=[...sCard.querySelectorAll('.jig')],drum=sCard.querySelector('.drum');
+let beats=0;
+sCard.addEventListener('click',e=>{
+  if(e.target.closest('a,button'))return;
+  wakeAudio();
+  if(ac&&!muted&&!document.hidden){const t=ac.currentTime+.02;
+    if(beats%2===0){dhin(t);ta(t,.3);ta(t+.17)}else{ta(t);ta(t+.11,.4);dhin(t+.22);ta(t+.22,.3)}}
+  beats++;
+  if(!reduce){jigs.forEach((j,i)=>j.animate([{transform:'none'},{transform:`translateY(-${i?10:14}px)`},{transform:'none'}],{duration:340,delay:i*60,easing:'ease-out'}));
+    drum.animate([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:200})}
+});
+
+/* vivah: each tap walks the couple once around the havan fire; one line per vow of saptapadi */
+const vCard=$('vivah').querySelector('.card'),vow=$('vow'),vowHint=vow.textContent;
+const VOWS=['Food and nourishment 🌾','Strength of body and mind','Prosperity, earned together','Happiness and harmony','Children and family','Long life, through all seasons','Friends for life 🤝'];
+// each walker: the copy behind the fire and the copy in front; they start on opposite sides, left and right
+const walkers=[0,1].map(i=>({x:i?248:114,start:i?0:Math.PI,back:vCard.querySelectorAll('.walk.back')[i],front:vCard.querySelectorAll('.walk.front')[i]}));
+let pheras=0,walkFrame=0,queued=0;
+function setWalk(th){
+  walkers.forEach(w=>{const a=w.start+th,s=Math.sin(a),dx=(181+67*Math.cos(a)-w.x)/.9,dy=(13*s-Math.abs(Math.sin(th*7))*5)/.9;
+    const tf=th?`translate(${dx.toFixed(1)} ${dy.toFixed(1)}) scale(${(1+.06*s).toFixed(3)})`:'';
+    const ahead=th>0&&s>.05;
+    [w.back,w.front].forEach(g=>{if(tf)g.setAttribute('transform',tf);else g.removeAttribute('transform')});
+    w.front.style.visibility=ahead?'visible':'hidden';w.back.style.visibility=ahead?'hidden':'visible'});
+}
+function rain(card,n,colours){
+  for(let i=0;i<n;i++){const p=document.createElement('i'),d=rand(4,7),dl=rand(0,1.6);p.className='petal';p.style.background=colours[i%colours.length];p.style.left=rand(0,100)+'%';
+    p.style.setProperty('--d',d+'s');p.style.setProperty('--dl',dl+'s');p.style.setProperty('--x',rand(-15,15)+'cqw');p.style.setProperty('--r',rand(-360,360)+'deg');
+    card.appendChild(p);setTimeout(()=>p.remove(),(d+dl)*1000)}
+}
+const shower=()=>rain(vCard,40,['#a8324f','#d4707f','#e0913a','#f2b705']);
+function phera(){
+  if(pheras>=7){shower();return}
+  pheras++;vow.textContent=`Phera ${pheras}/7 · ${VOWS[pheras-1]}`;
+  if(reduce){if(pheras===7)shower();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.min(1,(now-t0)/2600),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;setWalk(e*Math.PI*2);
+    if(t<1){walkFrame=requestAnimationFrame(step);return}
+    walkFrame=0;setWalk(0);if(pheras===7)shower();else if(queued){queued--;phera()}};
+  walkFrame=requestAnimationFrame(step);
+}
+vCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(walkFrame){queued=Math.min(1,queued+1);return}phera()});
+function resetPheras(){cancelAnimationFrame(walkFrame);walkFrame=0;queued=0;pheras=0;setWalk(0);vow.textContent=vowHint}
+
+/* rsvp: trace the aipan; the white biswar fills in under the finger */
+const rsvp=$('rsvp'),rCard=rsvp.querySelector('.card'),traceBtn=$('trace'),traceHint=traceBtn.textContent;
+const traceHit=rsvp.querySelector('.trace-hit'),ink=$('traceInk'),traceArt=rsvp.querySelector('.trace-lines');
+const NS='http://www.w3.org/2000/svg',samples=traceLines.flat().map(([x,y])=>({x,y,hit:false})),NEED=.62;
+let traced=0,traceDone=false,autoFrame=0,pen=null,penLast=null;
+function traceProgress(k){
+  k=traceDone?1:Math.min(.99,k??traced/samples.length/NEED);
+  traceBtn.style.setProperty('--fill',k*100+'%');
+  traceBtn.textContent=traceDone?'Aipan complete ✓':`Tracing… ${Math.round(k*100)}%`;
+  traceBtn.classList.toggle('done',traceDone);
+}
+// a sample is traced when the finger passes within 8 units of it
+function cover(a,b){
+  const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy||1;
+  for(const s of samples){if(s.hit)continue;const t=Math.max(0,Math.min(1,((s.x-a.x)*dx+(s.y-a.y)*dy)/len));
+    if(Math.hypot(a.x+dx*t-s.x,a.y+dy*t-s.y)<8){s.hit=true;traced++}}
+}
+function completeTrace(){
+  if(traceDone)return;traceDone=true;cancelAnimationFrame(autoFrame);autoFrame=0;
+  const all=document.createElementNS(NS,'circle');all.setAttribute('r','64');all.setAttribute('fill','#fff');all.setAttribute('stroke','none');ink.appendChild(all);
+  rsvp.classList.remove('traced');void rCard.offsetWidth;rsvp.classList.add('traced');traceProgress();
+  const b=traceHit.getBoundingClientRect();
+  if(!reduce){flecks(b.left+b.width/2,b.top+b.height/2,rCard,10,22);flecks(b.left+b.width/2,b.top+b.height/2,rCard,8,18,'#fff6e6')}
+  shout('Aapka ashirwad mil gaya 🙏',rCard);if(navigator.vibrate)navigator.vibrate(30);
+}
+function penAt(e){
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(traceArt.getScreenCTM().inverse());
+  if(penLast&&Math.hypot(p.x-penLast.x,p.y-penLast.y)<1.5)return;
+  if(!pen){pen=document.createElementNS(NS,'path');pen.setAttribute('d',`M${p.x.toFixed(1)} ${p.y.toFixed(1)}l0 .1`);ink.appendChild(pen)}
+  else pen.setAttribute('d',pen.getAttribute('d')+`L${p.x.toFixed(1)} ${p.y.toFixed(1)}`);
+  cover(penLast||p,p);penLast=p;traceProgress();
+  if(traced>=samples.length*NEED)completeTrace();
+}
+traceHit.addEventListener('pointerdown',e=>{if(traceDone||autoFrame)return;traceHit.setPointerCapture(e.pointerId);pen=null;penLast=null;penAt(e)});
+traceHit.addEventListener('pointermove',e=>{if(penLast&&!traceDone)penAt(e)});
+['pointerup','pointercancel'].forEach(t=>traceHit.addEventListener(t,()=>{pen=null;penLast=null}));
+// tracing must not scroll the page
+traceHit.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+// the button draws every line in, for keyboard and one-tap guests
+traceBtn.addEventListener('click',()=>{
+  if(traceDone||autoFrame)return;
+  if(reduce){completeTrace();return}
+  const lines=traceLines.map(pts=>{const l=document.createElementNS(NS,'path');l.setAttribute('d',toD(pts));l.setAttribute('pathLength','1');l.setAttribute('stroke-dasharray','1 1');l.setAttribute('stroke-dashoffset','1');ink.appendChild(l);return l});
+  const from=Math.min(.99,traced/samples.length/NEED),t0=performance.now();
+  const step=now=>{const t=Math.min(1,(now-t0)/1500);lines.forEach(l=>l.setAttribute('stroke-dashoffset',1-t));traceProgress(from+(1-from)*t);
+    if(t<1)autoFrame=requestAnimationFrame(step);else{autoFrame=0;completeTrace()}};
+  autoFrame=requestAnimationFrame(step);
+});
+function resetTrace(){
+  cancelAnimationFrame(autoFrame);autoFrame=0;ink.replaceChildren();samples.forEach(s=>s.hit=false);traced=0;traceDone=false;pen=penLast=null;
+  rsvp.classList.remove('traced');traceBtn.textContent=traceHint;traceBtn.style.setProperty('--fill','0%');traceBtn.classList.remove('done');
+}
+
 /* page reveal and dots */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{
   e.target.classList.toggle('live',e.isIntersecting);
@@ -884,6 +1050,7 @@ $('again').addEventListener('click',()=>{
   stage.hidden=false;void stage.offsetWidth;stage.classList.remove('open');
   pages.forEach(p=>p.classList.remove('seen'));site.scrollTop=0;
   document.querySelectorAll('.paint').forEach(p=>p.replaceChildren());dabs=0;dabButton.textContent='Tap their faces to apply haldi';dabButton.style.setProperty('--fill','0%');dabButton.classList.remove('done');
+  resetPheras();resetTrace();
 });
 
 // scroll parallax: p is how far a page is from rest (1 = one screen below, -1 = one above)
