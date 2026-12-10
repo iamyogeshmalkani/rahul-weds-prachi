@@ -194,8 +194,7 @@ p,h1,h2{margin:0}
       <h2 class="title">Haldi Hungama</h2>
       <p><button class="btn alt" id="dab" type="button" aria-live="polite">Tap their faces to apply haldi</button></p>
       <p class="chip">Friday, 29 January · 10:00 AM</p>
-      <p><b>Starland Gold</b><br>B-7, GT Karnal Road Industrial Area,<br>Ashok Vihar, Delhi 110033</p>
-      <p>Wear shades of yellow</p>
+      <p><b>Starland Gold</b> · Wear yellow</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Haldi: Rahul &amp; Prachi" data-dates="20270129T100000/20270129T130000"></div>
     </div>
   </div></section>
@@ -205,11 +204,9 @@ p,h1,h2{margin:0}
     <div class="content">
       <p class="deva">मेहंदी एवं संगीत</p>
       <h2 class="title">Mehendi &amp; Sangeet</h2>
-      <p>Bring your best moves for jhoda and chhapeli. Rahul is on the dhol.</p>
       <p class="chip">Friday, 29 January 2027</p>
       <div class="sched"><b>3:00 PM</b><span>Mehendi and chai</span><b>7:30 PM</b><span>Sangeet and dinner</span></div>
-      <p><b>Starland Gold</b><br>B-7, GT Karnal Road Industrial Area,<br>Ashok Vihar, Delhi 110033</p>
-      <p>Greens and pastels, then sparkle</p>
+      <p><b>Starland Gold</b> · Wear greens &amp; pastels</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Mehendi &amp; Sangeet: Rahul &amp; Prachi" data-dates="20270129T150000/20270129T230000"></div>
     </div>
   </div></section>
@@ -219,10 +216,9 @@ p,h1,h2{margin:0}
     <div class="content">
       <p class="deva">बारात आ गई!</p>
       <h2 class="title">Here Comes the Baraat</h2>
-      <p>Dulhe raja reaches Prachi's door at godhuli.<br>Dance your way in with us!</p>
       <p class="chip">Sunday, 31 January · 6:00 PM</p>
       <p><b>Starland Gold</b>, Ashok Vihar</p>
-      <p class="hint">Tap anywhere to burst crackers</p>
+      <p class="hint">Tap for crackers 🎆</p>
     </div>
   </div></section>
 
@@ -233,8 +229,7 @@ p,h1,h2{margin:0}
       <h2 class="title">Shubh Vivah</h2>
       <p class="chip">Sunday, 31 January 2027</p>
       <div class="sched"><b>6:00 PM</b><span>Baraat arrives</span><b>7:30 PM</b><span>Jaimala</span><b>8:00 PM</b><span>Dinner</span><b>10:15 PM</b><span>Pheras, shubh muhurat</span></div>
-      <p><b>Starland Gold</b><br>B-7, GT Karnal Road Industrial Area,<br>Ashok Vihar, Delhi 110033</p>
-      <p>Traditional attire. Pichhoda and pahadi topi welcome!</p>
+      <p><b>Starland Gold</b> · Pichhoda &amp; pahadi topi welcome</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Wedding: Rahul &amp; Prachi" data-dates="20270131T180000/20270201T000000"></div>
     </div>
   </div></section>
@@ -244,7 +239,6 @@ p,h1,h2{margin:0}
     <div class="content">
       <p class="deva">पधारिए</p>
       <h2 class="title">You're Coming, Right?</h2>
-      <p>The party is incomplete without you.</p>
       <div class="count" id="count"></div>
       <p><a class="btn" id="reply" target="_blank" rel="noopener">Reply on WhatsApp</a></p>
       <p><button class="btn alt" id="again" type="button">Replay invitation</button></p>
@@ -512,6 +506,9 @@ const lights=y=>`<path d="M0 ${y}Q90 ${y+26} 180 ${y}Q270 ${y+26} 360 ${y}" fill
 const thali=`<ellipse rx="15" ry="5" fill="#e9bd62" ${soft}/>${at(-4,-4,diya,.6)}${dot(6,-3,3.5,'#a8324f')}`;
 // chholiya dancer's sword and dhal (shield)
 const sword=`<path d="M0 2L1 -6" stroke="#5b3423" stroke-width="5" stroke-linecap="round"/><path d="M-7 -6H8" stroke="#d3a24c" stroke-width="3" stroke-linecap="round"/><path d="M-1 -8Q-9 -40 7 -66Q2 -40 5 -8Z" fill="#dfe3ea" ${soft}/>`;
+// anaar: the clay pomegranate-shaped fountain cracker, lit on the ground
+const anaar=`<ellipse cy="1" rx="13" ry="3" fill="rgba(0,0,0,.28)"/><path d="M-4 -20C-4 -16 -12 -14 -12 -6C-12 1 12 1 12 -6C12 -14 4 -16 4 -20Z" fill="${GERU}" ${soft}/>
+  <path d="M-11 -7Q0 -3 11 -7" fill="none" stroke="${AW}" stroke-width="1.8" stroke-dasharray="0 3.6" stroke-linecap="round"/><path d="M-7 -14Q0 -12 7 -14" fill="none" stroke="${AW}" stroke-width="1.2"/><ellipse cy="-20" rx="4" ry="1.5" fill="#3a1a10"/>`;
 const shield=`<circle r="16" fill="#7a4a2e" ${soft}/><circle r="11.5" fill="none" stroke="#d3a24c" stroke-width="2"/>${dot(0,0,4,'#d3a24c')}${[[0,-7],[7,0],[0,7],[-7,0]].map(([x,y])=>dot(x,y,1.8,'#e9bd62')).join('')}`;
 
 // intro: a carved palace arch and lotuses
@@ -603,6 +600,7 @@ scenes.barat=backdrop('#5a2740','#2c1130','night')+deco(stars+moon+lights(40))
   // a chholiya dancer leads with sword and shield, in a white chola and red turban
   +at(124,628,anim('march',anim('dance',kurta('#a8324f','#fffaf4',{mood:'joy',left:[-36,-34],right:[30,8],lx:at(-36,-34,sword),rx:at(30,8,shield)}),-.3)),.64)
   +at(300,614,anim('bob',saree('#d3a24c','#9c2b47','#a8324f',{left:[2,32],right:[-26,22],lx:at(0,34,thali)})),.6)
+  +at(24,636,anaar)+at(178,634,anaar)+at(252,636,anaar)
   +note(24,440,.4,'#a8324f')+note(130,430,1.6,'#b8652c');
 
 // soft top-left light and lower-right shadow for each flat colour
@@ -793,16 +791,35 @@ function bang(){
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3);
   for(let i=0;i<14;i++)hiss(t+rand(.1,.75),'highpass',rand(2500,5000),rand(.08,.28),rand(.015,.045));
 }
+// the steady fizz of the anaar: looped noise through a band-pass filter
+let fizzSrc=null;
+function fizz(seconds){
+  if(!ac||muted||document.hidden)return;stopFizz();
+  const t=ac.currentTime,src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  src.buffer=noise;src.loop=true;f.type='bandpass';f.frequency.value=3200;f.Q.value=.7;
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.08,t+.3);g.gain.setValueAtTime(.08,t+seconds-.7);g.gain.exponentialRampToValueAtTime(.001,t+seconds);
+  src.connect(f).connect(g).connect(ac.destination);src.start(t);src.stop(t+seconds);fizzSrc=src;
+}
+function stopFizz(){try{if(fizzSrc)fizzSrc.stop()}catch(e){}fizzSrc=null}
 const bCard=$('barat').querySelector('.card'),sky=document.createElement('canvas');
 sky.className='splash';sky.setAttribute('aria-hidden','true');bCard.appendChild(sky);
 const sctx=sky.getContext('2d'),glows=['#ffd45c','#ff6b8b','#8ee6a8','#ff9a3c','#fff3d0','#c79bff'];
 let rockets=[],sparks=[],skyFrame=0,skyLast=0,SW=0,SH=0,volley=0,inBarat=false;
 function launch(x=rand(.12,.88),y=rand(.1,.58)){
-  if(reduce)return;
+  if(reduce)return;fitSky();
+  rockets.push({x:x*SW,y:SH*.86,to:y*SH,c:glows[Math.floor(rand(0,glows.length))]});
+  runSky();
+}
+function fitSky(){
   const d=Math.min(devicePixelRatio||1,2);
   if(SW!==bCard.clientWidth||SH!==bCard.clientHeight){SW=bCard.clientWidth;SH=bCard.clientHeight;sky.width=SW*d;sky.height=SH*d;sctx.setTransform(d,0,0,d,0,0)}
-  rockets.push({x:x*SW,y:SH*.86,to:y*SH,c:glows[Math.floor(rand(0,glows.length))]});
-  if(!skyFrame){skyLast=performance.now();skyFrame=requestAnimationFrame(paintSky)}
+}
+function runSky(){if(!skyFrame){skyLast=performance.now();skyFrame=requestAnimationFrame(paintSky)}}
+// the anaar pots' mouths, in the 360 x 640 art
+const anaars=[[24,616],[178,614],[252,616]],gold=['#fff3d0','#ffd45c','#ffb347'];
+let fountainUntil=0;
+function lightAnaar(seconds){
+  if(reduce)return;fitSky();fountainUntil=performance.now()+seconds*1000;fizz(seconds);runSky();
 }
 function explode(r){
   const n=70,power=SW*rand(.55,.8);
@@ -812,13 +829,18 @@ function explode(r){
 }
 function paintSky(now){
   const dt=Math.min(.033,(now-skyLast)/1000);skyLast=now;sctx.clearRect(0,0,SW,SH);
+  const lit=now<fountainUntil;
+  if(lit)for(const [ax,ay] of anaars){const x=ax/360*SW,y=ay/640*SH;
+    for(let i=Math.round(rand(2,3.4)*dt*60);i>0;i--){const a=-Math.PI/2+rand(-.3,.3),v=SH*rand(.6,.85);
+      sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:gold[i%3],t:0,life:rand(.55,.95),g:SH*1.5,k:.6,w:1.7})}
+    sctx.globalAlpha=rand(.6,.95);sctx.fillStyle='#ffe7a8';sctx.beginPath();sctx.arc(x,y,rand(3,5.5),0,Math.PI*2);sctx.fill()}
   rockets=rockets.filter(r=>{r.y-=SH*1.3*dt;if(r.y<=r.to){explode(r);return false}
     sctx.strokeStyle=r.c;sctx.lineWidth=2.5;sctx.globalAlpha=.9;sctx.beginPath();sctx.moveTo(r.x,r.y);sctx.lineTo(r.x,r.y+16);sctx.stroke();return true});
   sparks=sparks.filter(p=>p.t<p.life);
-  for(const p of sparks){p.t+=dt;const drag=Math.exp(-2.6*dt),px=p.x,py=p.y;p.vx*=drag;p.vy=p.vy*drag+SH*.12*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-    sctx.globalAlpha=Math.max(0,1-p.t/p.life);sctx.strokeStyle=p.c;sctx.lineWidth=2.4;sctx.lineCap='round';sctx.beginPath();sctx.moveTo(px-p.vx*.03,py-p.vy*.03);sctx.lineTo(p.x,p.y);sctx.stroke()}
+  for(const p of sparks){p.t+=dt;const drag=Math.exp(-(p.k||2.6)*dt),px=p.x,py=p.y;p.vx*=drag;p.vy=p.vy*drag+(p.g||SH*.12)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    sctx.globalAlpha=Math.max(0,1-p.t/p.life);sctx.strokeStyle=p.c;sctx.lineWidth=p.w||2.4;sctx.lineCap='round';sctx.beginPath();sctx.moveTo(px-p.vx*.03,py-p.vy*.03);sctx.lineTo(p.x,p.y);sctx.stroke()}
   sctx.globalAlpha=1;
-  skyFrame=rockets.length||sparks.length?requestAnimationFrame(paintSky):0;
+  skyFrame=lit||rockets.length||sparks.length?requestAnimationFrame(paintSky):0;
 }
 // a volley of rockets for a few seconds each time the baraat page arrives
 function celebrate(left){
@@ -826,10 +848,10 @@ function celebrate(left){
   launch();volley=setTimeout(()=>celebrate(left-1),rand(450,1000));
 }
 new IntersectionObserver(([e])=>{
-  if(e.intersectionRatio>=.7&&!inBarat){inBarat=true;clearTimeout(volley);whenStill(()=>{if(inBarat){clearTimeout(volley);celebrate(10)}})}
-  else if(e.intersectionRatio<.2){inBarat=false;clearTimeout(volley);rockets=[];sparks=[]}
+  if(e.intersectionRatio>=.7&&!inBarat){inBarat=true;clearTimeout(volley);whenStill(()=>{if(inBarat){clearTimeout(volley);celebrate(10);lightAnaar(7)}})}
+  else if(e.intersectionRatio<.2){inBarat=false;clearTimeout(volley);rockets=[];sparks=[];fountainUntil=0;stopFizz()}
 },{root:site,threshold:[0,.2,.7]}).observe($('barat'));
-bCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;wakeAudio();const b=bCard.getBoundingClientRect();launch((e.clientX-b.left)/b.width,Math.min(.7,(e.clientY-b.top)/b.height))});
+bCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;wakeAudio();if(performance.now()>fountainUntil)lightAnaar(5);const b=bCard.getBoundingClientRect();launch((e.clientX-b.left)/b.width,Math.min(.7,(e.clientY-b.top)/b.height))});
 
 /* page reveal and dots */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{
