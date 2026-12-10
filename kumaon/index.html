@@ -96,7 +96,7 @@ p,h1,h2{margin:0}
 #barat .content{color:#fff1de}
 #barat .deva,#barat .title{color:#ffd98a}
 #barat .chip{color:var(--ink)}
-.hint{font-size:.86em;opacity:.85}
+.hint{font-size:.86em}
 #barat .card{cursor:pointer}
 .page{perspective:1100px}
 .title,.name{text-shadow:0 1px 0 #f3c9c0,0 2px 0 #e3a9a6,0 5px 9px rgba(85,20,40,.28)}
@@ -168,6 +168,31 @@ p,h1,h2{margin:0}
 #trace{--fill:0%;background:linear-gradient(90deg,#f6cdbf var(--fill),#fffaf2 var(--fill))}
 #trace.done{background:#f6cdbf}
 #rsvp .cheer{font-size:5.4cqw;top:47%}
+/* tap cues: a hand taps each interactive target with a ripple, and its hint pulses as a bright pill */
+.pill{display:inline-block;position:relative;background:#ffd23f;color:#552733;font-weight:800;border:2px solid #fffaf2;border-radius:99px;padding:.15em .95em;box-shadow:0 3px 0 #d39a1f,0 6px 14px rgba(85,40,20,.3)}
+.pill::after,.cue-btn::after{content:'';position:absolute;inset:-3px;border-radius:inherit;border:2.5px solid #ffd23f;opacity:0;pointer-events:none}
+.cue-btn{position:relative}
+.cueing :is(#dab,#trace){background:#ffd23f;border-color:#fffaf2;color:#552733}
+.cueing :is(.pill,.cue-btn){animation:cuepulse 1.6s ease-in-out infinite}
+.cueing :is(.pill,.cue-btn)::after{animation:pillring 1.6s ease-out infinite}
+@keyframes cuepulse{50%{transform:scale(1.07)}}
+@keyframes pillring{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(1.15,1.6)}}
+.cover-pill{transform-box:fill-box;transform-origin:center}
+.cueing .cover-pill{animation:cuepulse 1.6s ease-in-out infinite}
+.cue-target{transform-box:fill-box;transform-origin:50% 50%}
+.tap{--dx:3cqw;--dy:4cqw;position:absolute;width:0;height:0;z-index:4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+.cueing .tap{opacity:1;visibility:visible;transition:opacity .4s ease}
+.tap-ring{position:absolute;left:-8cqw;top:-8cqw;width:16cqw;height:16cqw;border-radius:50%;border:.8cqw solid #fffaf2;background:rgba(255,210,63,.3);box-shadow:0 0 0 .4cqw rgba(85,39,51,.5),inset 0 0 0 .4cqw rgba(85,39,51,.5)}
+.tap-hand{position:absolute;left:-5cqw;top:-1.25cqw;width:15cqw;height:15cqw;transform-origin:33% 8%;filter:drop-shadow(0 .7cqw .9cqw rgba(40,10,20,.45))}
+.cueing .tap-ring{animation:tapring 1.8s ease-out infinite}
+.cueing .tap-hand{animation:taphand 1.8s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes tapring{0%,30%{transform:scale(.25);opacity:0}36%{opacity:1}100%{transform:scale(1.3);opacity:0}}
+@keyframes taphand{0%,100%{transform:translate(var(--dx),var(--dy))}30%{transform:none}36%{transform:scale(.86)}48%{transform:none}72%{transform:translate(var(--dx),var(--dy))}}
+/* tracing: the hand circles the rangoli's ring instead of tapping */
+.tap.trace .tap-ring{left:-10.5cqw;top:-10.5cqw;width:21.0cqw;height:21.0cqw;border-width:.6cqw;border-style:dashed;background:none;animation:none}
+.cueing .tap.trace .tap-hand{animation:traceorbit 3.2s linear infinite}
+@keyframes traceorbit{0.0%{transform:translate(0.00cqw,-10.50cqw)}8.33%{transform:translate(5.25cqw,-9.09cqw)}16.67%{transform:translate(9.09cqw,-5.25cqw)}25.0%{transform:translate(10.50cqw,-0.00cqw)}33.33%{transform:translate(9.09cqw,5.25cqw)}41.67%{transform:translate(5.25cqw,9.09cqw)}50.0%{transform:translate(0.00cqw,10.50cqw)}58.33%{transform:translate(-5.25cqw,9.09cqw)}66.67%{transform:translate(-9.09cqw,5.25cqw)}75.0%{transform:translate(-10.50cqw,0.00cqw)}83.33%{transform:translate(-9.09cqw,-5.25cqw)}91.67%{transform:translate(-5.25cqw,-9.09cqw)}100.0%{transform:translate(-0.00cqw,-10.50cqw)}}
+.site.scrolling :is(.tap-ring,.tap-hand,.pill,.cue-btn),.page:not(.live) :is(.tap-ring,.tap-hand,.pill,.cue-btn){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal,.note,.flake{display:none}}
 </style></head><body>
 
@@ -228,7 +253,7 @@ p,h1,h2{margin:0}
       <div class="sched"><b>3:00 PM</b><span>Mehendi and chai</span><b>7:30 PM</b><span>Sangeet and dinner</span></div>
       <p><b>Starland Gold</b> · Wear greens &amp; pastels</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Mehendi &amp; Sangeet: Rahul &amp; Prachi" data-dates="20270129T150000/20270129T230000"></div>
-      <p class="hint">Tap to play the dhol 🥁</p>
+      <p class="hint"><span class="pill">Tap to play the dhol 🥁</span></p>
     </div>
   </div></section>
 
@@ -239,7 +264,7 @@ p,h1,h2{margin:0}
       <h2 class="title">Here Comes the Baraat</h2>
       <p class="chip">Sunday, 31 January · 6:00 PM</p>
       <p><b>Starland Gold</b>, Ashok Vihar</p>
-      <p class="hint">Tap for crackers 🎆</p>
+      <p class="hint"><span class="pill">Tap for crackers 🎆</span></p>
     </div>
   </div></section>
 
@@ -252,7 +277,7 @@ p,h1,h2{margin:0}
       <div class="sched"><b>6:00 PM</b><span>Baraat arrives</span><b>7:30 PM</b><span>Jaimala</span><b>8:00 PM</b><span>Dinner</span><b>10:15 PM</b><span>Pheras, shubh muhurat</span></div>
       <p><b>Starland Gold</b> · Pichhoda &amp; pahadi topi welcome</p>
       <div class="links" data-venue="Starland Gold, B-7, GT Karnal Road Industrial Area, Ashok Vihar, Delhi 110033" data-title="Wedding: Rahul &amp; Prachi" data-dates="20270131T180000/20270201T000000"></div>
-      <p class="hint" id="vow" aria-live="polite">Tap for the seven pheras 🔥</p>
+      <p class="hint"><span class="pill" id="vow" aria-live="polite">Tap for the seven pheras 🔥</span></p>
     </div>
   </div></section>
 
@@ -597,7 +622,7 @@ const scenes={
   vivah:backdrop('#e9b9ae','#fbe3da')+deco(pillar(40,.6)+pillar(320,.6)+pillar(11)+pillar(349)+canopy,false)
     +at(22,606,banana(1))+at(338,606,banana(-1))
     +[96,134,228,266].map(x=>at(x,624,diya)).join('')
-    +couple('back')+at(44,612,kalash,.8)+at(316,612,kalash,.8)+at(181,618,aipan,.8)+at(181,606,fire,.8)+couple('front')
+    +couple('back')+at(44,612,kalash,.8)+at(316,612,kalash,.8)+at(181,618,aipan,.8)+at(181,606,anim('hearth',fire),.8)+couple('front')
     +heart(181,430,1.3,0)+heart(172,462,.9,1.4),
   rsvp:backdrop('#cfd5b4','#f6f1e2')+deco(bell(16,70)+bell(34,32)+bell(344,70)+bell(326,32))
     +at(34,612,elephant,.84)+at(326,612,`<g transform="scale(-1 1)">${elephant}</g>`,.84)
@@ -708,8 +733,8 @@ document.getElementById('front').innerHTML=svg(`
     <text x="180" y="416" font-family="${serif}" font-weight="600" font-size="15" fill="#ffe3b0">Starland Gold, Ashok Vihar, Delhi</text>
   </g>
   ${sealPetals}<circle class="sealring" cx="180" cy="500" r="43" fill="none" stroke="${AW}" stroke-width="2"/>
-  ${seal}
-  <text x="180" y="570" text-anchor="middle" font-family="${serif}" font-style="italic" font-weight="600" font-size="16" fill="#ffe3b0">Tap the seal to open</text>`);
+  <g class="seal cue-target">${seal}</g>
+  <g class="cover-pill"><rect x="91" y="558" width="178" height="30" rx="15" fill="#d39a1f"/><rect x="91" y="555" width="178" height="30" rx="15" fill="#ffd23f" stroke="#fffaf2" stroke-width="2"/><text x="180" y="575.5" text-anchor="middle" font-family="'Baloo 2',system-ui,sans-serif" font-weight="800" font-size="15" fill="#552733">Tap the seal to open</text></g>`);
 
 /* ---------- links ---------- */
 document.querySelectorAll('.links[data-venue]').forEach(el=>{
@@ -804,7 +829,7 @@ function dab(head,x,y){
   for(let i=0;i<5;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
     c.setAttribute('cx',x+rand(-7,7));c.setAttribute('cy',y+rand(-5,5));c.setAttribute('r',rand(5,11));c.setAttribute('fill',i%2?'#f6b800':'#ffc928');c.setAttribute('opacity',rand(.55,.9));mark.appendChild(c)}
   paint.appendChild(mark);while(paint.childNodes.length>60)paint.firstChild.remove();
-  dabs++;progress();
+  dabs++;progress();tried('haldi');
   if(cheers[dabs])shout(cheers[dabs]);
   if(dabs===8)splash();
   if(navigator.vibrate)navigator.vibrate(15);
@@ -906,7 +931,7 @@ new IntersectionObserver(([e])=>{
   if(e.intersectionRatio>=.7&&!inBarat){inBarat=true;clearTimeout(volley);whenStill(()=>{if(inBarat){clearTimeout(volley);celebrate(10);lightAnaar(7)}})}
   else if(e.intersectionRatio<.2){inBarat=false;clearTimeout(volley);rockets=[];sparks=[];fountainUntil=0;stopFizz()}
 },{root:site,threshold:[0,.2,.7]}).observe($('barat'));
-bCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;wakeAudio();if(performance.now()>fountainUntil)lightAnaar(5);const b=bCard.getBoundingClientRect();launch((e.clientX-b.left)/b.width,Math.min(.7,(e.clientY-b.top)/b.height))});
+bCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;tried('barat');wakeAudio();if(performance.now()>fountainUntil)lightAnaar(5);const b=bCard.getBoundingClientRect();launch((e.clientX-b.left)/b.width,Math.min(.7,(e.clientY-b.top)/b.height))});
 
 /* sangeet: tap to play the dhol; a bass "dhin" thump and a treble "ta" slap, synthesised */
 function dhin(t){
@@ -926,6 +951,7 @@ const sCard=$('sangeet').querySelector('.card'),jigs=[...sCard.querySelectorAll(
 let beats=0;
 sCard.addEventListener('click',e=>{
   if(e.target.closest('a,button'))return;
+  tried('sangeet');
   wakeAudio();
   if(ac&&!muted&&!document.hidden){const t=ac.currentTime+.02;
     if(beats%2===0){dhin(t);ta(t,.3);ta(t+.17)}else{ta(t);ta(t+.11,.4);dhin(t+.22);ta(t+.22,.3)}}
@@ -963,7 +989,7 @@ function phera(){
     walkFrame=0;setWalk(0);if(pheras===7)shower();else if(queued){queued--;phera()}};
   walkFrame=requestAnimationFrame(step);
 }
-vCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(walkFrame){queued=Math.min(1,queued+1);return}phera()});
+vCard.addEventListener('click',e=>{if(e.target.closest('a,button'))return;tried('vivah');if(walkFrame){queued=Math.min(1,queued+1);return}phera()});
 function resetPheras(){cancelAnimationFrame(walkFrame);walkFrame=0;queued=0;pheras=0;setWalk(0);vow.textContent=vowHint}
 
 /* rsvp: trace the aipan; the white biswar fills in under the finger */
@@ -999,13 +1025,14 @@ function penAt(e){
   cover(penLast||p,p);penLast=p;traceProgress();
   if(traced>=samples.length*NEED)completeTrace();
 }
-traceHit.addEventListener('pointerdown',e=>{if(traceDone||autoFrame)return;traceHit.setPointerCapture(e.pointerId);pen=null;penLast=null;penAt(e)});
+traceHit.addEventListener('pointerdown',e=>{tried('rsvp');if(traceDone||autoFrame)return;traceHit.setPointerCapture(e.pointerId);pen=null;penLast=null;penAt(e)});
 traceHit.addEventListener('pointermove',e=>{if(penLast&&!traceDone)penAt(e)});
 ['pointerup','pointercancel'].forEach(t=>traceHit.addEventListener(t,()=>{pen=null;penLast=null}));
 // tracing must not scroll the page
 traceHit.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 // the button draws every line in, for keyboard and one-tap guests
 traceBtn.addEventListener('click',()=>{
+  tried('rsvp');
   if(traceDone||autoFrame)return;
   if(reduce){completeTrace();return}
   const lines=traceLines.map(pts=>{const l=document.createElementNS(NS,'path');l.setAttribute('d',toD(pts));l.setAttribute('pathLength','1');l.setAttribute('stroke-dasharray','1 1');l.setAttribute('stroke-dashoffset','1');ink.appendChild(l);return l});
@@ -1018,6 +1045,46 @@ function resetTrace(){
   cancelAnimationFrame(autoFrame);autoFrame=0;ink.replaceChildren();samples.forEach(s=>s.hit=false);traced=0;traceDone=false;pen=penLast=null;
   rsvp.classList.remove('traced');traceBtn.textContent=traceHint;traceBtn.style.setProperty('--fill','0%');traceBtn.classList.remove('done');
 }
+
+/* tap cues: once a page settles, a hand taps its target and the hint pulses, until the guest tries it there */
+const HAND=`<svg class="tap-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14V4a2 2 0 0 1 4 0V9a2 2 0 0 1 4 0V10a2 2 0 0 1 4 0V11a2 2 0 0 1 4 0V14a8 8 0 0 1 -8 8H12c-2.8 0 -4.5 -.86 -5.99 -2.34l-3.6 -3.6a2 2 0 0 1 2.83 -2.82Z" fill="#fffaf2" stroke="#552733" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 9.5V13M14 10.5V13M18 11.5V13" stroke="#552733" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+const cues={};
+// (x,y) is the fingertip in the 360 x 640 art; dx/dy is where the hand rests between taps
+function addCue(id,host,box,x,y,{target=null,pill=null,trace=false,flare=false,dx,dy}={}){
+  const el=document.createElement('div');el.className='tap'+(trace?' trace':'');el.setAttribute('aria-hidden','true');
+  el.style.left=x/360*100+'%';el.style.top=y/640*100+'%';if(dx!=null)el.style.setProperty('--dx',dx+'cqw');if(dy!=null)el.style.setProperty('--dy',dy+'cqw');
+  el.innerHTML='<i class="tap-ring"></i>'+HAND;box.appendChild(el);
+  if(target)target.classList.add('cue-target');
+  cues[id]={host,target,pill,flare,done:false,inView:false,timer:0,nudges:0};
+}
+function showCue(id){
+  const c=cues[id];if(!c||c.done)return;
+  c.host.classList.add('cueing');clearTimeout(c.timer);c.nudges=0;
+  if(!reduce)c.timer=setTimeout(function again(){nudge(c);if(++c.nudges<4)c.timer=setTimeout(again,6000)},4000);
+}
+function hideCue(id){const c=cues[id];if(!c)return;c.host.classList.remove('cueing');clearTimeout(c.timer)}
+function tried(id){const c=cues[id];if(!c||c.done)return;c.done=true;hideCue(id)}
+// a gentle nudge when nothing has happened for a few seconds: the target wiggles (or the fire flares) and the hint hops
+function nudge(c){
+  if(!c.host.classList.contains('cueing')||site.classList.contains('scrolling'))return;
+  if(c.target)c.target.animate(c.flare?[{scale:'1'},{scale:'1.28'},{scale:'.94'},{scale:'1.1'},{scale:'1'}]:[{rotate:'0deg'},{rotate:'-8deg'},{rotate:'7deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:700,easing:'ease-in-out'});
+  if(c.pill)c.pill.animate([{translate:'0 0'},{translate:'0 -9px'},{translate:'0 0'},{translate:'0 -4px'},{translate:'0 0'}],{duration:650,easing:'ease-out'});
+}
+const cardOf=id=>$(id).querySelector('.card');
+addCue('cover',stage,$('front'),190,505,{target:stage.querySelector('.seal'),dx:5,dy:1});
+addCue('haldi',$('haldi'),cardOf('haldi'),120,480,{target:faces[0],pill:dabButton});
+addCue('sangeet',$('sangeet'),cardOf('sangeet'),262,556,{target:sCard.querySelector('.drum'),pill:$('sangeet').querySelector('.pill')});
+addCue('barat',$('barat'),cardOf('barat'),105,362,{pill:$('barat').querySelector('.pill')});
+addCue('vivah',$('vivah'),cardOf('vivah'),183,578,{target:vCard.querySelector('.hearth'),pill:vow,flare:true});
+addCue('rsvp',$('rsvp'),cardOf('rsvp'),181,374,{target:rsvp.querySelector('.bloom'),pill:traceBtn,trace:true});
+dabButton.classList.add('cue-btn');traceBtn.classList.add('cue-btn');
+const cueSeen=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id,c=cues[id];
+  if(e.intersectionRatio>=.7&&!c.inView){c.inView=true;whenStill(()=>setTimeout(()=>{if(c.inView&&opened)showCue(id)},600))}
+  else if(e.intersectionRatio<.2){c.inView=false;hideCue(id)}
+}),{root:site,threshold:[0,.2,.7]});
+['haldi','sangeet','barat','vivah','rsvp'].forEach(id=>cueSeen.observe($(id)));
+setTimeout(()=>{if(!opened)showCue('cover')},1200);
+function resetCues(){Object.keys(cues).forEach(id=>{cues[id].done=false;hideCue(id)});setTimeout(()=>{if(!opened)showCue('cover')},600)}
 
 /* page reveal and dots */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{
@@ -1040,7 +1107,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause
 /* open and replay */
 site.inert=true;
 $('cover').addEventListener('click',()=>{
-  if(opened)return;opened=true;site.inert=false;site.scrollTop=0;
+  if(opened)return;opened=true;tried('cover');site.inert=false;site.scrollTop=0;
   stage.classList.add('open');wakeAudio();sound.hidden=false;dots.hidden=false;if(!muted)playMusic();
   seenTimer=setTimeout(()=>pages[0].classList.add('seen','live'),reduce?0:1000);
   hideTimer=setTimeout(()=>{stage.hidden=true;site.focus({preventScroll:true})},reduce?0:2200);
@@ -1050,7 +1117,7 @@ $('again').addEventListener('click',()=>{
   stage.hidden=false;void stage.offsetWidth;stage.classList.remove('open');
   pages.forEach(p=>p.classList.remove('seen'));site.scrollTop=0;
   document.querySelectorAll('.paint').forEach(p=>p.replaceChildren());dabs=0;dabButton.textContent='Tap their faces to apply haldi';dabButton.style.setProperty('--fill','0%');dabButton.classList.remove('done');
-  resetPheras();resetTrace();
+  resetPheras();resetTrace();resetCues();
 });
 
 // scroll parallax: p is how far a page is from rest (1 = one screen below, -1 = one above)
