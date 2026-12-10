@@ -30,8 +30,9 @@ p,h1,h2{margin:0}
 .amp{color:var(--teal);margin-block:-1cqw}
 .chip{background:#fffaf2;border:1.5px solid var(--gold);border-radius:99px;padding:0 1em}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw;margin-top:1cqw}
-.btn{font:inherit;font-weight:800;color:#fffaf2;background:var(--pink);border:1.5px solid var(--pink);border-radius:99px;padding:.25em 1em;text-decoration:none;cursor:pointer}
-.btn.alt{background:#fffaf2;color:var(--pink)}
+.btn{font:inherit;font-weight:800;color:#fffaf2;background:#b5452c;border:1.5px solid #b5452c;outline:2px dotted rgba(255,246,230,.9);outline-offset:-6px;border-radius:99px;padding:.25em 1em;text-decoration:none;cursor:pointer}
+.btn.alt{background:#fffaf2;color:#b5452c;outline-color:rgba(181,69,44,.7)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .btn:active{translate:0 2px}
 .sched{display:grid;grid-template-columns:auto auto;column-gap:.7em;text-align:left}
 .sched b{color:var(--pink);text-align:right}
@@ -100,7 +101,7 @@ p,h1,h2{margin:0}
 .page{perspective:1100px}
 .title,.name{text-shadow:0 1px 0 #f3c9c0,0 2px 0 #e3a9a6,0 5px 9px rgba(85,20,40,.28)}
 #barat .title{text-shadow:0 1px 0 #b8862e,0 2px 0 #8a6020,0 6px 12px rgba(0,0,0,.5)}
-.btn{box-shadow:0 4px 0 #6d1e33,0 8px 14px rgba(85,20,40,.28)}
+.btn{box-shadow:0 4px 0 #7a2a17,0 8px 14px rgba(85,20,40,.28)}
 .btn.alt,#dab{box-shadow:0 4px 0 #d9a9a2,0 8px 14px rgba(85,20,40,.18)}
 .btn:active{translate:0 4px;box-shadow:0 0 0 transparent}
 .chip,.count span{box-shadow:0 3px 0 #e6c995,0 7px 12px rgba(85,40,20,.16)}
@@ -265,6 +266,16 @@ const line=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-li
 const at=(x,y,inner,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
 const anim=(cls,inner,delay)=>`<g class="${cls}"${delay?` style="animation-delay:${delay}s"`:''}>${inner}</g>`;
 const dot=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+// Aipan: geru (red ochre) ground, biswar (white rice paste) lines and dots
+const GERU='#b5452c',AW='#fff6e6';
+// a geru band edged and dotted in white along any path
+const aipanBand=(d,w=12)=>`<path d="${d}" fill="none" stroke="${AW}" stroke-width="${w}"/><path d="${d}" fill="none" stroke="${GERU}" stroke-width="${w-3}"/><path d="${d}" fill="none" stroke="${AW}" stroke-width="2.4" stroke-dasharray="0 6" stroke-linecap="round"/>`;
+// a frieze along the top edge: white loops and dots on geru, like a painted door lintel
+const frieze=`<path d="M0 0H360V19H0Z" fill="${GERU}"/><path d="M0 2.5H360M0 16.5H360" stroke="${AW}" stroke-width="1.2"/>
+  <path d="${Array.from({length:30},(_,i)=>`M${i*12} 2.5q6 10 12 0`).join('')}" fill="none" stroke="${AW}" stroke-width="1.2"/>${Array.from({length:31},(_,i)=>dot(i*12,11.5,1.4,AW)).join('')}`;
+// Lakshmi paun: the goddess's footprints, painted walking into the home
+const foot=`<path d="M0 0C-5.5 0 -6.5 -7 -5.5 -11C-4.5 -16 4.5 -16 5.5 -11C6.5 -7 5.5 0 0 0Z" fill="${GERU}" stroke="${AW}" stroke-width="1.4"/>${[[-4.4,-19,1.7],[-1.4,-20.8,1.7],[1.5,-20.6,1.5],[3.9,-19.4,1.3],[5.8,-17.2,1.1]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${GERU}" stroke="${AW}" stroke-width=".9"/>`).join('')}${dot(0,-8,1.5,AW)}${dot(0,-4,1,AW)}`;
+const paun=(x,y,right,s=1)=>at(x,y,`<g transform="scale(${right?1:-1} .72)">${foot}</g>`,s);
 
 // an arm pivots at the shoulder: (hx,hy) is the hand, measured from the shoulder
 const EDGE='#8a4a4f';
@@ -427,10 +438,10 @@ const backdrop=(ground='#f1d3c6',sky='#fcf1e3',hills='day')=>`<rect width="360" 
   <path d="M0 519.5Q180 479.5 360 519.5M0 528.5Q180 488.5 360 528.5" fill="none" stroke="#fff6e6" stroke-width="1.2"/>
   <path d="M0 524Q180 484 360 524" fill="none" stroke="#fff6e6" stroke-width="3" stroke-dasharray="0 7" stroke-linecap="round"/></g>`;
 function toran(){
-  let s='<g class="px-top"><path d="M-6 8Q90 40 180 8Q270 40 366 8" fill="none" stroke="#7d8f6a" stroke-width="4"/>';
+  let s=`<g class="px-top">${frieze}<g transform="translate(0 12)"><path d="M-6 8Q90 40 180 8Q270 40 366 8" fill="none" stroke="#7d8f6a" stroke-width="4"/>`;
   for(let i=0;i<=12;i++){const x=i*30,t=(x%180)/180,y=8+64*t*(1-t);
     s+=at(x,y,anim('swing',`<path d="M0 0q-8 14 0 24q8 -10 0 -24" fill="#7d8f6a"/>${dot(0,3,9,i%2?'#e0913a':'#e9bd62')}${dot(0,3,3.5,'#b8652c')}`,-i*.3))}
-  return s+'</g><!--cast-->';
+  return s+'</g></g><!--cast-->';
 }
 const heart=(x,y,s,d)=>at(x,y,anim('note','<path d="M0 6C-12 -4 -6 -14 0 -7C6 -14 12 -4 0 6Z" fill="#a8324f"/>',d),s);
 const note=(x,y,d,c)=>at(x,y,anim('note',`<path d="M0 0V-24L16 -29V-6" fill="none" stroke="${c}" stroke-width="3"/>${dot(-5,0,6,c)}${dot(11,-5,6,c)}`,d));
@@ -485,7 +496,7 @@ const cushion=c=>`<path d="M-30 -22Q0 -30 30 -22Q36 -10 30 4Q0 10 -30 4Q-36 -10 
 const cone=`<path d="M-4 -26L6 -22L-6 6Z" fill="#7d8f6a" ${soft}/><path d="M-6 6q-3 5 3 6" fill="none" stroke="#8a3d12" stroke-width="2"/>`;
 // vivah: a four-pillar mandap with banana leaves
 const pillar=(x,k=1)=>`<rect x="${x-6*k}" y="30" width="${12*k}" height="${k<1?500:572}" fill="#d3a24c" ${soft}/>${Array.from({length:k<1?15:18},(_,i)=>marigold(x+(i%2?3:-3)*k,52+i*30,4.6*k,i%2?'#a8324f':'#e0913a')).join('')}`;
-const canopy=`<path d="M0 0H360V30${Array.from({length:12},(_,i)=>`Q${345-i*30} 52 ${330-i*30} 30`).join('')}Z" fill="#a8324f" ${soft}/><path d="M0 24H360" stroke="#e9bd62" stroke-width="3"/>${Array.from({length:13},(_,i)=>marigold(i*30,33,6)).join('')}`;
+const canopy=`<path d="M0 0H360V30${Array.from({length:12},(_,i)=>`Q${345-i*30} 52 ${330-i*30} 30`).join('')}Z" fill="${GERU}" ${soft}/><path d="M0 4H360M0 25H360" stroke="${AW}" stroke-width="1.3"/><path d="M0 14.5H360" stroke="${AW}" stroke-width="2.6" stroke-dasharray="0 7" stroke-linecap="round"/><path d="${Array.from({length:30},(_,i)=>`M${i*12} 4q6 8 12 0`).join('')}" fill="none" stroke="${AW}" stroke-width="1"/>${Array.from({length:13},(_,i)=>marigold(i*30,33,6)).join('')}`;
 const banana=side=>`<g transform="scale(${side} 1)">${[[-8,-76,-14],[10,-62,16],[24,-40,42]].map(([x,y,a])=>`<path transform="rotate(${a})" d="M0 0Q-17 ${y*.55} 0 ${y}Q17 ${y*.55} 0 0Z" fill="#6f8a55" ${soft}/><path transform="rotate(${a})" d="M0 0V${y*.9}" stroke="#b9cc9a" stroke-width="1.5"/>`).join('')}</g>`;
 // welcome: temple bells and an Aipan chowki
 const bell=(x,n)=>at(x,22,anim('swing',`<path d="M0 0V${n}" stroke="#8a5a22" stroke-width="1.5"/><path d="M-10 ${n+18}Q-9 ${n} 0 ${n}Q9 ${n} 10 ${n+18}Z" fill="#d3a24c" ${soft}/>${dot(0,n+21,3,'#8a5a22')}`,-x/80));
@@ -504,10 +515,10 @@ const sword=`<path d="M0 2L1 -6" stroke="#5b3423" stroke-width="5" stroke-lineca
 const shield=`<circle r="16" fill="#7a4a2e" ${soft}/><circle r="11.5" fill="none" stroke="#d3a24c" stroke-width="2"/>${dot(0,0,4,'#d3a24c')}${[[0,-7],[7,0],[0,7],[-7,0]].map(([x,y])=>dot(x,y,1.8,'#e9bd62')).join('')}`;
 
 // intro: a carved palace arch and lotuses
-const jharokha=`<path d="M7 640V150Q7 92 62 74Q132 56 180 14Q228 56 298 74Q353 92 353 150V640" fill="none" stroke="#d3a24c" stroke-width="3"/><path d="M15 640V154Q15 100 66 82Q134 64 180 26Q226 64 294 82Q345 100 345 154V640" fill="none" stroke="#d3a24c" stroke-width="1"/>`;
+const jharokha=aipanBand('M11 640V152Q11 96 64 78Q133 60 180 26Q227 60 296 78Q349 96 349 152V640',13);
 const lotus=`${[-62,-31,0,31,62].map(a=>`<path transform="rotate(${a})" d="M0 0Q-9 -13 0 -27Q9 -13 0 0Z" fill="#e6a8ac" ${soft}/>`).join('')}<ellipse cy="1" rx="22" ry="5" fill="#7d8f6a"/>`;
 // haldi: a faint sunburst mandala and the low wooden chowki the couple sit by
-const mandala=at(180,200,`<g opacity=".2">${Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5})" d="M0 -70Q-22 -112 0 -152Q22 -112 0 -70Z" fill="#e0913a"/>`).join('')}<circle r="66" fill="none" stroke="#e0913a" stroke-width="6" stroke-dasharray="2 11"/></g>`);
+const mandala=at(180,200,`<g opacity=".17">${Array.from({length:16},(_,i)=>`<g transform="rotate(${i*22.5})"><path d="M0 -70Q-22 -112 0 -152Q22 -112 0 -70Z" fill="${GERU}"/><path d="M0 -82Q-11 -110 0 -138Q11 -110 0 -82Z" fill="none" stroke="#fff" stroke-width="2"/></g>`).join('')}<circle r="66" fill="none" stroke="${GERU}" stroke-width="6" stroke-dasharray="2 11"/></g>`);
 const chowki=`<path d="M-44 -6H44L38 6H-38Z" fill="#a9693c" ${soft}/><path d="M-34 6v12M34 6v12" stroke="#7a4524" stroke-width="7" stroke-linecap="round"/><path d="M-34 0H34" stroke="#e9bd62" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>`;
 // sangeet: stage lights, a mirror ball and thumping speakers
 const beam=(x,tx,c,d)=>at(x,0,anim('swing',`<path d="M-6 0H6L${tx+44} 520H${tx-44}Z" fill="${c}" opacity=".17"/>`,d));
@@ -523,7 +534,7 @@ const elephant=`<ellipse cx="-8" cy="-30" rx="34" ry="27" fill="#b9aeb4" ${soft}
 /* ---------- scenes ---------- */
 const scenes={
   invite:backdrop()+deco(jharokha+at(147,13,GANESHA,.33))
-    +at(30,598,kalash,.95)+at(332,598,kalash,.95)+at(62,626,lotus)+at(180,628,lotus,1.2)+at(300,626,lotus)
+    +at(30,598,kalash,.95)+at(332,598,kalash,.95)+at(62,626,lotus)+paun(170,634,false,1.75)+paun(192,612,true,1.65)+paun(170,590,false,1.55)+paun(192,570,true,1.45)+at(300,626,lotus)
     +at(108,600,anim('hop',anim('bob',groom({right:[40,-24],rc:'wave'}))),.96)
     +at(252,600,anim('hop',anim('bob late',bride({left:[-40,-22],lc:'wave'}))),.96)
     +heart(180,470,1.4,0)+heart(166,505,1,1)+heart(196,492,1.1,2),
@@ -565,7 +576,7 @@ function house(){
   const wood='#5b3423',carve=`fill="none" stroke="#e9bd62" stroke-width="1.6" stroke-dasharray="0 4.5" stroke-linecap="round"`;
   const biswar=`stroke="#fff6e6" stroke-width="2.6" stroke-dasharray="0 6" stroke-linecap="round"`;
   return `<path d="M0 0V-200H136V0Z" fill="#fbf3e6" ${line}/>
-  <path d="M1.2 -1.2V-70H134.8V-1.2Z" fill="#b5452c"/><path d="M4 -70H132" ${biswar}/><path d="M4 -64H132" stroke="#fff6e6" stroke-width="1.2"/>
+  <path d="M1.2 -1.2V-70H134.8V-1.2Z" fill="#b5452c"/><path d="M4 -70H132" ${biswar}/><path d="M4 -64H132" stroke="#fff6e6" stroke-width="1.2"/><path d="${[6,12,18,24,108,114,120,126].map(x=>`M${x+1} -58V-6`).join('')}" stroke="#fff6e6" stroke-width="1.6" stroke-dasharray="7 3"/>
   <path d="M-18 -198L28 -244H108L154 -198Z" fill="#8f8a94" ${line}/>
   <path d="M-6 -210H142M6 -222H130M18 -234H118" stroke="#6f6a75" stroke-width="1.6"/>
   <path d="M68 -244v-12" stroke="${INK}" stroke-width="2.5"/>${dot(68,-258,4,'#d3a24c')}
@@ -623,29 +634,37 @@ const doorSvg=inner=>`<span class="face"><svg viewBox="0 0 180 640" preserveAspe
 document.getElementById('doorL').innerHTML=doorSvg(leafArt+knocker(146));
 document.getElementById('doorR').innerHTML=doorSvg(leafArt+knocker(34));
 const serif="'Cormorant Garamond',Georgia,serif",script="'Pinyon Script',cursive";
-const corner=`<path d="M0 46V10Q0 0 10 0H46M7 36V15Q7 7 15 7H36" fill="none" stroke="#b98a3d" stroke-width="1.4"/><path d="M14 14Q34 14 34 30Q34 40 25 38Q19 35 24 30M14 14Q14 34 30 34" fill="none" stroke="#b98a3d" stroke-width="1.4"/>${dot(14,14,3,'#b98a3d')}`;
-const flourish=y=>`<path d="M92 ${y}H158M202 ${y}H268" stroke="#b98a3d" stroke-width="1"/><path d="M180 ${y-7}L188 ${y}L180 ${y+7}L172 ${y}Z" fill="#d3a24c"/>${dot(164,y,2,'#b98a3d')}${dot(196,y,2,'#b98a3d')}`;
+const flower=(x,y,r=13)=>at(x,y,Array.from({length:8},(_,i)=>`<path transform="rotate(${i*45})" d="M0 ${-r*.3}Q${-r*.36} ${-r*.65} 0 ${-r}Q${r*.36} ${-r*.65} 0 ${-r*.3}Z" fill="none" stroke="${AW}" stroke-width="1.3"/>`).join('')+dot(0,0,r*.2,AW));
+const rosetteA=(x,y)=>`<circle cx="${x}" cy="${y}" r="16" fill="${GERU}"/>`+flower(x,y);
+const scallops=(()=>{let d='',dots='';
+  for(let x=54;x<306;x+=12){d+=`M${x} 54q6 9 12 0M${x} 586q6 -9 12 0`;dots+=dot(x+6,62,1.3,AW)+dot(x+6,578,1.3,AW)}
+  for(let y=66;y<574;y+=12){d+=`M42 ${y}q9 6 0 12M318 ${y}q-9 6 0 12`;dots+=dot(50,y+6,1.3,AW)+dot(310,y+6,1.3,AW)}
+  return `<path d="${d}" fill="none" stroke="${AW}" stroke-width="1.2"/>${dots}`})();
+const flourish=y=>`<path d="M84 ${y}H156M204 ${y}H276" stroke="${AW}" stroke-width="1.2"/><path d="M90 ${y}H150M210 ${y}H270" stroke="${AW}" stroke-width="2.4" stroke-dasharray="0 6" stroke-linecap="round" transform="translate(0 5)"/>${flower(180,y,10)}`;
+const sealPetals=Array.from({length:16},(_,i)=>`<path transform="translate(180 500) rotate(${i*22.5})" d="M0 -43Q-6 -49 0 -56Q6 -49 0 -43Z" fill="none" stroke="${AW}" stroke-width="1.3"/>`).join('');
 const seal=Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2;return dot(180+Math.cos(a)*36,500+Math.sin(a)*36,7,'url(#wax)')}).join('')
   +`<ellipse cx="182" cy="506" rx="42" ry="40" fill="rgba(60,10,20,.25)"/><circle cx="180" cy="500" r="37" fill="url(#wax)"/><circle cx="180" cy="501.5" r="29" fill="none" stroke="rgba(40,0,10,.45)" stroke-width="2"/><circle cx="180" cy="500" r="29" fill="none" stroke="#d3a24c" stroke-width="1.6"/><text x="180" y="507" text-anchor="middle" font-family="${serif}" font-weight="700" font-size="19" letter-spacing="1" fill="#f2d595">R &amp; P</text>`;
 document.getElementById('front').innerHTML=svg(`
-  <rect x="30" y="46" width="316" height="572" rx="8" fill="rgba(15,0,6,.28)"/><rect x="26" y="40" width="316" height="572" rx="6" fill="rgba(15,0,6,.3)"/><rect x="22" y="34" width="316" height="572" rx="4" fill="#fbf4e6"/>
-  <rect x="30" y="42" width="300" height="556" fill="none" stroke="#b98a3d" stroke-width="2.4"/>
-  <rect x="36" y="48" width="288" height="544" fill="none" stroke="#b98a3d" stroke-width=".8"/>
-  ${at(42,54,corner)}${at(318,54,`<g transform="scale(-1 1)">${corner}</g>`)}${at(42,586,`<g transform="scale(1 -1)">${corner}</g>`)}${at(318,586,`<g transform="scale(-1 -1)">${corner}</g>`)}
-  <g text-anchor="middle" fill="#552733">
+  <rect x="30" y="46" width="316" height="572" rx="8" fill="rgba(15,0,6,.28)"/><rect x="26" y="40" width="316" height="572" rx="6" fill="rgba(15,0,6,.3)"/><defs><radialGradient id="geruGlow" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#c55a3c"/><stop offset="1" stop-color="#a33a25"/></radialGradient></defs>
+  <rect x="22" y="34" width="316" height="572" rx="4" fill="url(#geruGlow)"/>
+  <rect x="30" y="42" width="300" height="556" fill="none" stroke="${AW}" stroke-width="2.2"/>
+  <rect x="36" y="48" width="288" height="544" fill="none" stroke="${AW}" stroke-width="3" stroke-dasharray="0 7" stroke-linecap="round"/>
+  <rect x="42" y="54" width="276" height="532" fill="none" stroke="${AW}" stroke-width="1.2"/>
+  ${scallops}${rosetteA(36,48)}${rosetteA(324,48)}${rosetteA(36,592)}${rosetteA(324,592)}
+  <g text-anchor="middle" fill="${AW}">
     ${at(137,52,GANESHA,.43)}
-    <text x="180" y="159" font-family="'Tiro Devanagari Hindi',serif" font-size="13" fill="#8a5a22">॥ श्री गणेशाय नमः ॥</text>
-    <text x="180" y="182" font-family="${serif}" font-size="12" font-weight="700" letter-spacing="4" fill="#8a5a22">WEDDING INVITATION</text>
-    <text x="180" y="239" font-family="${script}" font-size="66" fill="#8e2a3c">Rahul</text>
+    <text x="180" y="159" font-family="'Tiro Devanagari Hindi',serif" font-size="13" fill="#ffe3b0">॥ श्री गणेशाय नमः ॥</text>
+    <text x="180" y="182" font-family="${serif}" font-size="12" font-weight="700" letter-spacing="4" fill="#ffe3b0">WEDDING INVITATION</text>
+    <text x="180" y="239" font-family="${script}" font-size="66" fill="${AW}">Rahul</text>
     <text x="180" y="270" font-family="${serif}" font-style="italic" font-size="20">weds</text>
-    <text x="180" y="333" font-family="${script}" font-size="66" fill="#8e2a3c">Prachi</text>
+    <text x="180" y="333" font-family="${script}" font-size="66" fill="${AW}">Prachi</text>
     ${flourish(362)}
     <text x="180" y="393" font-family="${serif}" font-weight="700" font-size="19">Sunday, 31 January 2027</text>
-    <text x="180" y="416" font-family="${serif}" font-weight="600" font-size="15">Starland Gold, Ashok Vihar, Delhi</text>
+    <text x="180" y="416" font-family="${serif}" font-weight="600" font-size="15" fill="#ffe3b0">Starland Gold, Ashok Vihar, Delhi</text>
   </g>
-  <circle class="sealring" cx="180" cy="500" r="43" fill="none" stroke="#b98a3d" stroke-width="2"/>
+  ${sealPetals}<circle class="sealring" cx="180" cy="500" r="43" fill="none" stroke="${AW}" stroke-width="2"/>
   ${seal}
-  <text x="180" y="570" text-anchor="middle" font-family="${serif}" font-style="italic" font-weight="600" font-size="16" fill="#8a5a22">Tap the seal to open</text>`);
+  <text x="180" y="570" text-anchor="middle" font-family="${serif}" font-style="italic" font-weight="600" font-size="16" fill="#ffe3b0">Tap the seal to open</text>`);
 
 /* ---------- links ---------- */
 document.querySelectorAll('.links').forEach(el=>{
